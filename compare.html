@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配色 · 源丰电子</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#050a0f;color:#e7e9ec;min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;padding:64px 44px 80px;line-height:1.7;
+  }
+  .head{max-width:1330px;margin:0 auto 44px}
+  .kicker{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6f8292;font-weight:600;margin-bottom:16px}
+  h1{font-size:29px;font-weight:620;letter-spacing:-.02em}
+  .head p{margin-top:14px;font-size:14.5px;color:#8a99a6;max-width:56em}
+  .grid{max-width:1330px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .col{display:flex;flex-direction:column}
+  .col-top{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .num{font-size:11px;letter-spacing:.14em;color:#5d7182;font-weight:600;font-family:ui-monospace,Consolas,monospace}
+  .name{font-size:16.5px;font-weight:600;letter-spacing:.01em}
+  .badge{font-size:10px;letter-spacing:.1em;color:#9bd8ff;border:1px solid #2c6188;border-radius:2px;padding:2px 8px;margin-left:auto}
+  .badge.keep{color:#a8d8b0;border-color:#2f6b45}
+  .desc{font-size:13px;color:#8797a4;margin-bottom:18px;line-height:1.68;min-height:66px}
+  a.shot{display:block;position:relative;min-height:210px;border:1px solid #25313b;border-radius:3px;overflow:hidden;transition:border-color .25s,transform .25s;background:#0d0f12}
+  a.shot:hover{border-color:#4d7a9c;transform:translateY(-2px)}
+  a.shot img{display:block;width:100%;height:auto}
+  a.shot .ph{
+    display:none;position:absolute;inset:0;
+    flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:20px;text-align:center;
+    font-size:11px;letter-spacing:.14em;
+    font-family:ui-monospace,Consolas,monospace;
+  }
+  a.shot .ph b{font-size:20px;font-weight:500;letter-spacing:.02em}
+  a.shot img.miss{display:none}
+  a.shot img.miss+.ph{display:flex}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-size:11px;color:#8b9ca9;border:1px solid #26333d;border-radius:2px;padding:3px 9px;font-family:ui-monospace,Consolas,monospace}
+  .go{margin-top:12px;font-size:12px;color:#5d7182;font-family:ui-monospace,Consolas,monospace}
+  .foot{max-width:1330px;margin:56px auto 0;padding-top:26px;border-top:1px solid #1e2a33;font-size:12.5px;color:#6d7e8b}
+  .foot b{color:#9fb2c0;font-weight:500}
+  @media (max-width:900px){body{padding:40px 20px 60px}.grid{grid-template-columns:1fr;gap:34px}.desc{min-height:0}}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="kicker">Color System</div>
+  <h1>当前定稿：深色设备界面</h1>
+  <p>内容一字未动，只加视觉层：声波、扫描线、取景框、自检读数、监控曲线、流动光点、技术图形。<b>浅色科技蓝灰已单独导出为一份独立文件</b>，与深色版互不影响，点任意一张可打开可交互版本。</p>
+</div>
+
+<div class="grid">
+  <div class="col">
+    <div class="col-top"><span class="num">01</span><span class="name">深色设备界面</span><span class="badge">当前默认</span></div>
+    <div class="desc">深蓝黑底 + 亮青蓝信号色。网格、动态声波、扫描线、发光产品图与自检读数，像一台开机的测试仪器。</div>
+    <a class="shot" href="index.html">
+      <img src="theme-tech.png" alt="深色设备界面（当前默认）" onerror="this.classList.add('miss')">
+      <span class="ph" style="background:linear-gradient(150deg,#0a141d,#162838);color:#8fb6d4"><b>深色设备界面</b>DEVICE UI · 点击打开</span>
+    </a>
+    <div class="tags"><span class="tag">#070D13</span><span class="tag">#4DB8FF</span><span class="tag">#0D1A24</span></div>
+    <div class="go">index.html</div>
+  </div>
+
+  <div class="col">
+    <div class="col-top"><span class="num">02</span><span class="name">浅色科技蓝灰</span><span class="badge keep">独立保留版</span></div>
+    <div class="desc">同一套网格、等宽字体与技术可视化，底色反白并做了白底适配。已固化为独立文件，深色版后续改动不会影响它；像产品规格书，克制、适合长文阅读与打印。</div>
+    <a class="shot" href="index-light.html">
+      <img src="theme-light.png" alt="浅色科技蓝灰（独立保留版）" onerror="this.classList.add('miss')">
+      <span class="ph" style="background:linear-gradient(150deg,#eef2f5,#dbe7ef);color:#155c96"><b>浅色科技蓝灰</b>LIGHT TECH · 点击打开</span>
+    </a>
+    <div class="tags"><span class="tag">#EEF2F5</span><span class="tag">#155C96</span><span class="tag">#0A1219</span></div>
+    <div class="go">index-light.html</div>
+  </div>
+
+  <div class="col">
+    <div class="col-top"><span class="num">03</span><span class="name">暖骨白</span></div>
+    <div class="desc">米白纸底、白卡浮起。印刷画册感，温和有年份，适合强调「二十年手艺」。</div>
+    <a class="shot" href="index.html?theme=paper">
+      <img src="theme-paper.png" alt="暖骨白备选" onerror="this.classList.add('miss')">
+      <span class="ph" style="background:linear-gradient(150deg,#f2efe9,#e7e2d9);color:#1b4b73"><b>暖骨白</b>WARM PAPER · 点击打开</span>
+    </a>
+    <div class="tags"><span class="tag">#F2EFE9</span><span class="tag">#1B4B73</span><span class="tag">#131210</span></div>
+    <div class="go">index.html?theme=paper</div>
+  </div>
+</div>
+
+<div class="foot">
+  <b>index-light.html</b> 是独立的浅色科技蓝灰版，默认锁定浅色，内容与深色版完全一致。<b>index.html</b> 仍保留 <b>?theme=light</b> / <b>?theme=paper</b> / <b>?theme=cool</b> / <b>?hero=dark</b> 参数切换；两版共用同一套布局与文案，互不影响。
+</div>
+
+</body>
+</html>
