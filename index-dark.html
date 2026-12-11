@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>源丰电子 · 耳机 · 音箱 · 医疗器械 | 从零件到整机的制造厂</title>
+<script>
+  document.documentElement.classList.add('js');
+  (function(){
+    var q = new URLSearchParams(location.search);
+    if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+    if (q.get('hero'))  document.documentElement.dataset.hero  = q.get('hero');
+  })();
+</script>
+<style>
+  :root{
+    /* --- 默认：深色设备界面 --- */
+    --page:#070d13;
+    --card:#0e1822;
+    --subtle:#111e29;
+    --band:#0e1c26;
+    --grid-line:#1b2c39;
+    --hero-top:#08131c;
+    --hero-glow:#0d2637;
+    --nav:rgba(7,13,19,.86);
+    --dark:#0d1a24;
+    --darkest:#050a0f;
+
+    --ink:#e9f2f8;
+    --ink-2:#9db1c0;
+    --ink-3:#6e8798;
+    --ink-4:#42596a;
+    --line:#1c2d3a;
+    --line-2:#152430;
+    --brand:#4db8ff;
+    --brand-2:#2a8fd0;
+    --brand-lite:#9bd8ff;
+    --grid:rgba(77,184,255,.075);
+    --glow:rgba(77,184,255,.22);
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --r:2px;
+    --max:1170px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  /* ===== 备选：浅色科技蓝灰（上一版） ===== */
+  :root[data-theme="light"]{
+    --page:#eef2f5;--card:#ffffff;--subtle:#f7fafb;
+    --band:#e5ebef;--grid-line:#d7e0e7;
+    --hero-top:#f5f9fb;--hero-glow:#e2eef6;
+    --nav:rgba(240,245,248,.88);
+    --dark:#0a1219;--darkest:#070d12;
+    --ink:#0e1a24;--ink-2:#42515e;--ink-3:#7c8b98;--ink-4:#adb9c4;
+    --line:#dce5ea;--line-2:#eaf0f3;
+    --brand:#155c96;--brand-2:#2a7cbb;--brand-lite:#6fb2e0;
+    --grid:rgba(21,92,150,.065);--glow:rgba(21,92,150,.2);
+  }
+
+  /* ===== 备选：暖骨白 ===== */
+  :root[data-theme="paper"]{
+    --page:#f2efe9;--card:#ffffff;--subtle:#faf8f3;
+    --band:#e7e2d9;--grid-line:#ddd7cc;
+    --hero-top:#f8f6f1;--hero-glow:#fffefa;
+    --nav:rgba(247,245,241,.86);
+    --dark:#131210;--darkest:#0c0b09;
+    --ink:#15130f;--ink-2:#4a463f;--ink-3:#8a8479;--ink-4:#b8b2a7;
+    --line:#e2ddd3;--line-2:#ede9e1;
+    --grid:rgba(90,70,40,.05);
+  }
+
+  /* ===== 备选：水泥冷灰 ===== */
+  :root[data-theme="cool"]{
+    --page:#e9ecee;--card:#ffffff;--subtle:#f5f7f8;
+    --band:#dfe3e6;--grid-line:#d4dade;
+    --hero-top:#f1f4f5;--hero-glow:#fafbfc;
+    --nav:rgba(240,242,244,.86);
+    --dark:#0d1013;--darkest:#08090b;
+    --ink:#101418;--ink-2:#464e56;--ink-3:#848c94;--ink-4:#b6bcc2;
+    --line:#dbdfe2;--line-2:#e9ecee;
+  }
+
+  /* ===== 备选色板 C：深色首屏 ===== */
+  :root[data-hero="dark"] .nav{background:rgba(13,16,19,.88);border-bottom-color:rgba(255,255,255,.07)}
+  :root[data-hero="dark"] .nav.stuck{border-bottom-color:rgba(255,255,255,.09);box-shadow:0 8px 24px -20px #000}
+  :root[data-hero="dark"] .logo{color:#fff}
+  :root[data-hero="dark"] .logo svg{color:#7fb0d8}
+  :root[data-hero="dark"] .logo .sub{color:rgba(255,255,255,.32)}
+  :root[data-hero="dark"] .menu a{color:rgba(255,255,255,.66)}
+  :root[data-hero="dark"] .menu a:hover{color:#fff}
+  :root[data-hero="dark"] .menu a::after{background:#fff}
+  :root[data-hero="dark"] .nav-cta{background:#fff;color:#0e1114}
+  :root[data-hero="dark"] .nav-cta:hover{background:#7fb0d8}
+  :root[data-hero="dark"] .hero{
+    background:linear-gradient(168deg,#15191d 0%,#0e1114 56%,#12161a 100%);
+  }
+  :root[data-hero="dark"] .eyebrow{color:#7fb0d8}
+  :root[data-hero="dark"] h1 .l1{color:#fff}
+  :root[data-hero="dark"] h1 .l2{color:#7fb0d8}
+  :root[data-hero="dark"] .hero p.lead{color:rgba(255,255,255,.6)}
+  :root[data-hero="dark"] .hero p.lead b{color:#fff}
+  :root[data-hero="dark"] .btn-1{background:#fff;color:#0e1114}
+  :root[data-hero="dark"] .btn-1:hover{background:#7fb0d8;color:#0b2338}
+  :root[data-hero="dark"] .btn-2{border-color:rgba(255,255,255,.18);color:#fff;background:transparent}
+  :root[data-hero="dark"] .btn-2:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+  :root[data-hero="dark"] .panel{background:rgba(255,255,255,.026);border-color:rgba(255,255,255,.1);box-shadow:none}
+  :root[data-hero="dark"] .panel-hd{background:transparent;border-bottom-color:rgba(255,255,255,.08);color:rgba(255,255,255,.32)}
+  :root[data-hero="dark"] .pcell{border-color:rgba(255,255,255,.07)}
+  :root[data-hero="dark"] .pcell:hover{background:rgba(255,255,255,.04)}
+  :root[data-hero="dark"] .pcell .pic{color:rgba(255,255,255,.5)}
+  :root[data-hero="dark"] .pcell:hover .pic{color:#7fb0d8}
+  :root[data-hero="dark"] .pcell .pl b{color:#fff}
+  :root[data-hero="dark"] .pcell .pl span{color:rgba(255,255,255,.3)}
+  :root[data-hero="dark"] .panel-ft{background:transparent;border-top-color:rgba(255,255,255,.08);color:rgba(255,255,255,.32)}
+  :root[data-hero="dark"] .strip{background:#0e1114;border-top-color:rgba(255,255,255,.08)}
+  :root[data-hero="dark"] .strip .lab{color:rgba(255,255,255,.28);border-right-color:rgba(255,255,255,.1)}
+  :root[data-hero="dark"] .strip li{color:rgba(255,255,255,.58);border-right-color:rgba(255,255,255,.1)}
+  :root[data-hero="dark"] .strip .more{color:rgba(255,255,255,.3)}
+
+  .sec-band{background:var(--band)}
+
+  /* 技术文档气质：编号 / 英文 / 刻度走等宽 */
+  .panel-hd,.panel-hd span,.pcell .idx,.pcell .pl span,
+  .strip .lab,.strip .more,.card .no,.step .n,.scene h4 i,
+  .sec-head .kicker,.contact .kicker{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);letter-spacing:.14em}
+
+  /* ===== 科技可视化层 ===== */
+  @keyframes scan{0%{transform:translateY(0);opacity:0}8%{opacity:.45}92%{opacity:.45}100%{transform:translateY(430px);opacity:0}}
+  @keyframes breathe{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+  @keyframes flowrun{0%{left:-4%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+  @keyframes wavedrift{0%,100%{transform:translateX(0)}50%{transform:translateX(-26px)}}
+  @keyframes wavepulse{0%,100%{opacity:.5}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* hero 声波 */
+  .hero-wave{
+    position:absolute;left:-3%;right:-3%;bottom:0;width:106%;height:150px;
+    z-index:0;pointer-events:none;opacity:.55;animation:wavedrift 14s ease-in-out infinite;
+  }
+  .hero-wave path{fill:none;stroke:var(--brand);stroke-width:1.2;animation:wavepulse 6s ease-in-out infinite}
+  .hero-wave path.b{opacity:.42;animation-delay:-3s}
+
+  /* 产品面板：取景框 + 扫描线 + 读数 */
+  .panel{position:relative}
+  .panel::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:3;
+    background:linear-gradient(90deg,transparent,var(--brand),transparent);
+    pointer-events:none;animation:scan 7s linear infinite;
+  }
+  .crosshair{
+    position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.6;
+    background:
+      linear-gradient(var(--brand),var(--brand)) 0 0/11px 1px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 0 0/1px 11px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 100% 0/11px 1px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 100% 0/1px 11px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 0 100%/11px 1px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 0 100%/1px 11px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 100% 100%/11px 1px no-repeat,
+      linear-gradient(var(--brand),var(--brand)) 100% 100%/1px 11px no-repeat;
+  }
+  .live{display:inline-flex;align-items:center;gap:7px}
+  .live i{
+    width:5px;height:5px;border-radius:50%;background:var(--brand);
+    box-shadow:0 0 8px var(--brand);animation:breathe 2.4s ease-in-out infinite;
+  }
+  .pcell .rd{
+    position:absolute;top:11px;right:14px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+    color:var(--brand);opacity:.8;
+  }
+  .pcell:hover .pic{color:var(--brand-lite)}
+  .pcell .pic svg{filter:drop-shadow(0 0 5px var(--glow))}
+
+  /* 数据带：监控曲线 */
+  .stat{position:relative}
+  .stat .spark{position:absolute;top:36px;right:6px;width:88px;height:30px;opacity:.85}
+  .stat .spark .ln{fill:none;stroke:var(--brand-lite);stroke-width:1.4;stroke-linejoin:round}
+  .stat .spark .ar{fill:rgba(77,184,255,.11)}
+
+  /* 卡片顶部技术图形 */
+  .card .cg{height:42px;margin-bottom:20px;color:var(--brand);opacity:.85}
+  .card .cg svg{height:42px;width:120px;overflow:visible}
+
+  /* 场景图标 */
+  .scene .sicon{height:26px;color:var(--brand);opacity:.75;transition:opacity .3s,transform .3s}
+  .scene:hover .sicon{opacity:1;transform:translateY(-2px)}
+  .scene .sicon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 流程：流动光点 */
+  .flow::after{
+    content:"";position:absolute;top:-1px;left:0;width:70px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--brand),transparent);
+    box-shadow:0 0 10px var(--glow);animation:flowrun 9s linear infinite;pointer-events:none;
+  }
+  .step:hover::before{background:var(--brand);box-shadow:0 0 8px var(--glow)}
+
+  /* 深色底上的细线提亮 */
+  .facts > div,.info > div{border-color:var(--line)}
+  .certs{border-color:var(--grid-line)}
+  .card:hover{border-color:var(--brand-2);box-shadow:0 24px 44px -32px #000,0 0 0 1px rgba(77,184,255,.12)}
+  .panel{box-shadow:0 0 0 1px rgba(77,184,255,.06),0 30px 60px -48px #000}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+      "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--page);color:var(--ink);
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    font-feature-settings:"kern" 1;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 44px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--nav);
+    backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .nav.stuck{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(15,19,23,.02),0 8px 24px -20px rgba(15,19,23,.2)}
+  .nav .wrap{display:flex;align-items:center;height:72px;gap:46px}
+  .logo{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:640;letter-spacing:.02em}
+  .logo svg{width:21px;height:21px;color:var(--brand);flex:none}
+  .logo .sub{font-size:9.5px;letter-spacing:.2em;color:var(--ink-4);font-weight:600;text-transform:uppercase;padding-top:2px}
+  .menu{display:flex;gap:32px}
+  .menu a{font-size:14px;color:var(--ink-2);position:relative;padding:4px 0;letter-spacing:.01em;transition:color .2s}
+  .menu a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--brand);transform:scaleX(0);transform-origin:left;
+    transition:transform .32s var(--ease);
+  }
+  .menu a:hover{color:var(--ink)}
+  .menu a:hover::after{transform:scaleX(1)}
+  .nav-cta{
+    font-size:13.5px;font-weight:600;color:#06131d;background:var(--brand);
+    padding:10px 19px;border-radius:var(--r);letter-spacing:.02em;
+    transition:background .2s,box-shadow .2s;flex:none;margin-left:auto;
+  }
+  .nav-cta:hover{background:var(--brand-lite);box-shadow:0 0 18px var(--glow)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(760px 460px at 84% 4%,var(--hero-glow) 0%,var(--hero-top) 70%),
+      linear-gradient(180deg,var(--hero-top) 0%,var(--page) 62%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px);
+    background-size:32px 32px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 58%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 58%,transparent 100%);
+  }
+  .hero > .wrap,.strip{position:relative;z-index:1}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+    gap:64px;align-items:center;
+    padding-top:78px;padding-bottom:76px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brand);font-weight:640;margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.5}
+  h1{letter-spacing:-.032em;font-weight:640;line-height:1.16}
+  h1 .l1{display:block;font-size:clamp(34px,3.45vw,50px);white-space:nowrap}
+  h1 .l2{
+    display:block;margin-top:12px;
+    font-size:clamp(23px,2.5vw,32px);color:var(--brand);
+    letter-spacing:-.022em;font-weight:600;line-height:1.35;
+  }
+  .hero p.lead{margin-top:26px;font-size:16.5px;line-height:1.86;color:var(--ink-2);max-width:29em}
+  .hero p.lead b{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:var(--r);
+    font-size:14px;font-weight:560;letter-spacing:.01em;
+    transition:all .22s var(--ease);border:1px solid transparent;
+  }
+  .btn-1{background:var(--brand);color:#06131d;box-shadow:0 0 22px -6px var(--glow)}
+  .btn-1:hover{background:var(--brand-lite);gap:13px;box-shadow:0 0 26px -4px var(--glow)}
+  .btn-2{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
+  .btn-2:hover{border-color:var(--brand);background:rgba(77,184,255,.06)}
+  .btn svg{width:13px;height:13px}
+
+  /* product panel */
+  .panel{
+    border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;
+    box-shadow:0 1px 2px rgba(15,19,23,.03),0 34px 60px -46px rgba(15,19,23,.4);
+  }
+  .panel-hd{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:13px 18px;border-bottom:1px solid var(--line);
+    font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-4);font-weight:640;background:var(--subtle);
+  }
+  .panel-hd span:last-child{letter-spacing:.14em;font-variant-numeric:tabular-nums}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr}
+  .pcell{
+    position:relative;
+    padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;
+    border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+    transition:background .28s var(--ease);
+  }
+  .pcell:nth-child(2n){border-right:0}
+  .pcell:nth-child(n+3){border-bottom:0}
+  .pcell:hover{background:var(--subtle)}
+  .pcell .pic{
+    height:112px;display:flex;align-items:center;justify-content:center;
+    color:#7c9cb2;transition:color .28s var(--ease),transform .4s var(--ease);
+  }
+  .pcell:hover .pic{color:var(--brand);transform:translateY(-3px)}
+  .pcell .pic svg{width:auto;height:104px;overflow:visible}
+  .pcell .idx{
+    position:absolute;top:11px;left:14px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+    color:var(--ink-4);font-weight:600;
+  }
+  .pcell .dim{width:100%;height:1px;background:var(--line);position:relative;margin:4px 0 14px}
+  .pcell .dim::before,.pcell .dim::after{
+    content:"";position:absolute;top:-3px;width:1px;height:7px;background:var(--ink-4);
+  }
+  .pcell .dim::before{left:0}
+  .pcell .dim::after{right:0}
+  .pcell .pl{margin-top:0;text-align:center}
+  .pcell .pl b{display:block;font-size:14.5px;font-weight:600;letter-spacing:.005em}
+  .pcell .pl span{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4);font-weight:600}
+  .panel-ft{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:11px 18px;border-top:1px solid var(--line);background:var(--subtle);
+    font-size:11.5px;color:var(--ink-3);letter-spacing:.01em;
+  }
+
+  /* catalog strip */
+  .strip{border-top:1px solid var(--line);background:var(--card)}
+  .strip .wrap{display:flex;align-items:center;gap:26px;height:66px;overflow-x:auto;scrollbar-width:none}
+  .strip .wrap::-webkit-scrollbar{display:none}
+  .strip .lab{
+    font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-4);
+    font-weight:640;flex:none;padding-right:26px;border-right:1px solid var(--line);
+  }
+  .strip ul{display:flex;align-items:center;list-style:none;gap:0;flex:none}
+  .strip li{
+    font-size:13.5px;color:var(--ink-2);padding:0 22px;border-right:1px solid var(--line);
+    white-space:nowrap;transition:color .2s;letter-spacing:.01em;
+  }
+  .strip li:last-child{border-right:0}
+  .strip li:hover{color:var(--brand)}
+  .strip .more{margin-left:auto;font-size:12.5px;color:var(--ink-3);flex:none;white-space:nowrap}
+
+  /* ---------- stats ---------- */
+  .stats{
+    background:var(--dark);color:#fff;position:relative;overflow:hidden;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:48px 48px;
+  }
+  .stats::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,var(--brand-2),rgba(42,98,143,0) 62%);
+  }
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+  .stat{padding:44px 0 42px 38px;border-left:1px solid rgba(255,255,255,.1)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat .code{
+    display:block;margin:0 0 13px;font-size:9.5px;letter-spacing:.18em;
+    color:rgba(255,255,255,.28);font-weight:600;font-family:var(--mono);
+  }
+  .stat b{display:block;font-size:37px;line-height:1.05;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+  .stat b i{font-style:normal;font-size:16px;color:var(--brand-lite);margin-left:4px;font-weight:600}
+  .stat span{display:block;margin-top:10px;font-size:13px;color:rgba(255,255,255,.42);letter-spacing:.01em}
+
+  /* ---------- section ---------- */
+  section{scroll-margin-top:88px}
+  .sec{padding:96px 0}
+  .sec-b{border-bottom:1px solid var(--line)}
+  .sec-head{max-width:660px;margin-bottom:58px}
+  .sec-head .kicker{
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--brand);font-weight:640;margin-bottom:18px;
+  }
+  h2{font-size:clamp(25px,2.6vw,33px);line-height:1.4;letter-spacing:-.024em;font-weight:630}
+  .sec-head p{margin-top:18px;font-size:15.5px;line-height:1.84;color:var(--ink-2)}
+  .sec-head p + p{margin-top:14px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:76px;align-items:start}
+  .about .body p{font-size:15.5px;line-height:1.92;color:var(--ink-2);margin-bottom:19px}
+  .about .body p:last-child{margin-bottom:0}
+  .about .body strong{color:var(--ink);font-weight:600}
+  .facts{border-top:2px solid var(--brand);background:var(--card);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 22px 12px}
+  .facts > div{
+    display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;
+    padding:14px 0;border-bottom:1px solid var(--line-2);
+    font-size:14px;align-items:baseline;
+  }
+  .facts .k{color:var(--ink-3);font-size:12.5px;letter-spacing:.02em}
+  .facts .v{color:var(--ink);font-weight:500}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);
+    padding:32px 28px 28px;transition:all .3s var(--ease);display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;top:0;left:0;height:2px;width:0;background:var(--brand);
+    transition:width .45s var(--ease);
+  }
+  .card:hover{border-color:#cfd5da;transform:translateY(-4px);box-shadow:0 24px 44px -32px rgba(15,19,23,.34)}
+  .card:hover::before{width:100%}
+  .card .no{font-size:10px;letter-spacing:.2em;color:var(--ink-4);font-weight:640}
+  .card h3{margin-top:20px;font-size:19px;font-weight:630;letter-spacing:-.015em}
+  .card .sub{font-size:12.5px;color:var(--brand);margin-top:7px;letter-spacing:.02em;font-weight:500}
+  .card p{margin-top:17px;font-size:14px;line-height:1.86;color:var(--ink-2);flex:1}
+  .card ul{list-style:none;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-2);display:flex;flex-direction:column;gap:9px}
+  .card li{font-size:13px;color:var(--ink-2);display:flex;gap:9px;align-items:baseline;line-height:1.6}
+  .card li::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--brand);opacity:.55;flex:none;transform:translateY(-3px)}
+
+  /* scenes */
+  .scenes{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+  .scene{padding:30px 22px 34px 0;border-right:1px solid var(--line)}
+  .scene:last-child{border-right:0}
+  .scene .bar{width:22px;height:2px;background:var(--brand);opacity:.35;transition:width .35s var(--ease),opacity .35s}
+  .scene:hover .bar{width:40px;opacity:1}
+  .scene h4{margin-top:20px;font-size:16px;font-weight:620;letter-spacing:.01em;display:flex;align-items:baseline;gap:9px}
+  .scene h4 i{font-style:normal;font-size:10.5px;color:var(--ink-4);font-weight:600;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+  .scene p{margin-top:9px;font-size:13px;line-height:1.78;color:var(--ink-3);padding-right:6px}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);position:relative}
+  .step{position:relative;padding:28px 22px 34px 0}
+  .step::before{
+    content:"";position:absolute;top:-7px;left:0;width:1px;height:15px;
+    background:var(--ink-4);transition:all .3s var(--ease);
+  }
+  .step:hover::before{background:var(--brand);height:22px;top:-11px}
+  .step .n{font-size:11px;color:#a8afb5;letter-spacing:.16em;font-weight:640;font-variant-numeric:tabular-nums}
+  .step h4{margin-top:12px;font-size:15.5px;font-weight:620;letter-spacing:-.005em}
+  .step p{margin-top:9px;font-size:13px;line-height:1.78;color:var(--ink-3);padding-right:8px}
+
+  /* quality */
+  .quality{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:72px;align-items:start}
+  .certs{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:1px;background:var(--grid-line);border:1px solid var(--grid-line);counter-reset:cert}
+  .cert{background:var(--card);padding:20px 22px 22px;transition:background .22s;position:relative}
+  .cert::before{
+    counter-increment:cert;content:"0" counter(cert);
+    position:absolute;top:20px;right:18px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+    color:var(--brand);opacity:.55;
+  }
+  .cert::after{
+    content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:var(--brand);
+    opacity:.3;transition:opacity .3s var(--ease),width .3s var(--ease);
+  }
+  .cert:hover{background:var(--subtle)}
+  .cert:hover::after{opacity:.85;width:3px}
+  .cert b{display:block;font-size:14px;font-weight:600;letter-spacing:.01em;padding-left:10px}
+  .cert span{display:block;margin-top:6px;font-size:12px;color:var(--ink-3);line-height:1.6;padding-left:10px}
+
+  /* contact */
+  .contact{
+    background:var(--dark);color:#fff;position:relative;overflow:hidden;
+    background-image:
+      linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+    background-size:48px 48px;
+  }
+  .contact::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,var(--brand-2),rgba(42,98,143,0) 58%);
+  }
+  .contact .wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);
+    gap:80px;padding-top:86px;padding-bottom:86px;align-items:start;position:relative;
+  }
+  .contact .kicker{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brand-lite);font-weight:640;margin-bottom:20px}
+  .contact h2{color:#fff}
+  .contact .lead{margin-top:18px;color:rgba(255,255,255,.55);font-size:15px;line-height:1.86;max-width:25em}
+  .info{margin-top:42px}
+  .info > div{
+    display:grid;grid-template-columns:78px 1fr;gap:20px;
+    padding:14px 0;border-top:1px solid rgba(255,255,255,.09);font-size:14px;
+  }
+  .info .k{color:rgba(255,255,255,.36);font-size:12.5px;letter-spacing:.02em}
+  .info .v{color:rgba(255,255,255,.9);line-height:1.7}
+  form{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .field label{display:block;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.38);margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.12);border-radius:var(--r);
+    padding:12px 14px;color:#fff;font-size:14px;font-family:inherit;
+    transition:border-color .2s,background .2s;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.24)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:rgba(110,163,204,.7);background:rgba(255,255,255,.07)}
+  .field textarea{resize:vertical;min-height:110px;line-height:1.7;padding-top:12px}
+  .submit{
+    margin-top:6px;background:#fff;color:#06131d;border:0;
+    padding:13px 24px;border-radius:var(--r);font-size:13.5px;
+    font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:.02em;
+    transition:all .2s;align-self:flex-start;
+  }
+  .submit:hover{background:var(--brand-lite);color:#08192a}
+
+  /* footer */
+  footer{background:var(--darkest);color:rgba(255,255,255,.34);font-size:12.5px;border-top:1px solid rgba(255,255,255,.07)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:30px;padding-bottom:30px;gap:24px;flex-wrap:wrap}
+  footer .brand{display:flex;align-items:center;gap:9px}
+  footer .brand svg{width:15px;height:15px;color:rgba(255,255,255,.5)}
+  footer .links{display:flex;gap:28px;flex-wrap:wrap}
+  footer a:hover{color:rgba(255,255,255,.8)}
+
+  /* reveal */
+  .rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv{opacity:0;transform:translateY(14px)}
+  .js .rv.in{opacity:1;transform:none}
+  @media print{.js .rv{opacity:1!important;transform:none!important}}
+
+  @media (max-width:1040px){
+    .wrap{padding:0 30px}
+    .hero-grid{grid-template-columns:1fr;gap:48px;padding-top:56px;padding-bottom:56px}
+    .about,.quality,.contact .wrap{grid-template-columns:1fr;gap:46px}
+    .cards{grid-template-columns:1fr}
+    .scenes{grid-template-columns:repeat(3,1fr)}
+    .scene:nth-child(3n){border-right:0}
+    .scene{border-bottom:1px solid var(--line);padding-bottom:26px}
+    .flow{grid-template-columns:repeat(3,1fr)}
+    .step{border-bottom:1px solid var(--line);padding-bottom:28px}
+    .stats .wrap{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:30px 0 28px}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid rgba(255,255,255,.1)}
+    .stat:nth-child(2),.stat:nth-child(4){padding-left:26px}
+    .menu,.logo .sub{display:none}
+    .sec{padding:72px 0}
+    .strip .wrap{height:auto;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;gap:8px}
+    .strip .lab{display:none}
+    .strip ul{flex-wrap:wrap;gap:8px}
+    .strip li{border:1px solid var(--line);border-radius:2px;padding:5px 11px;font-size:12.5px}
+    .strip .more{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 22px}
+    .scenes,.flow{grid-template-columns:repeat(2,1fr)}
+    .scene:nth-child(3n),.step:nth-child(3n){border-right:1px solid var(--line)}
+    .scene:nth-child(2n),.step:nth-child(2n){border-right:0}
+    .certs{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .strip .lab{display:none}
+    .pcell .pic{height:78px}
+    .pcell .pic svg{height:70px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="11" cy="11" r="9.2" opacity=".3"/>
+        <circle cx="11" cy="11" r="5.2" opacity=".62"/>
+        <circle cx="11" cy="11" r="1.7" fill="currentColor" stroke="none"/>
+      </svg>
+      源丰电子
+      <span class="sub">Yuanfeng</span>
+    </a>
+    <div class="menu">
+      <a href="#about">关于</a>
+      <a href="#products">产品</a>
+      <a href="#scenes">场景</a>
+      <a href="#process">制造</a>
+      <a href="#quality">资质</a>
+      <a href="#contact">联系</a>
+    </div>
+    <a class="nav-cta" href="#contact">洽谈合作</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-wave" viewBox="0 0 1500 150" preserveAspectRatio="none" aria-hidden="true">
+    <path class="a" d="M0,78.0 L12,81.2 L24,84.3 L36,87.3 L48,90.2 L60,92.9 L72,95.4 L84,97.7 L96,99.7 L108,101.5 L120,103.0 L132,104.1 L144,105.0 L156,105.5 L168,105.8 L180,105.7 L192,105.3 L204,104.5 L216,103.5 L228,102.2 L240,100.7 L252,98.9 L264,96.9 L276,94.7 L288,92.3 L300,89.7 L312,87.1 L324,84.4 L336,81.7 L348,78.9 L360,76.1 L372,73.4 L384,70.8 L396,68.3 L408,65.9 L420,63.7 L432,61.7 L444,59.8 L456,58.2 L468,56.9 L480,55.8 L492,54.9 L504,54.4 L516,54.1 L528,54.1 L540,54.3 L552,54.8 L564,55.6 L576,56.6 L588,57.9 L600,59.4 L612,61.1 L624,62.9 L636,65.0 L648,67.1 L660,69.3 L672,71.7 L684,74.1 L696,76.5 L708,78.9 L720,81.2 L732,83.5 L744,85.8 L756,87.9 L768,89.9 L780,91.7 L792,93.3 L804,94.8 L816,96.1 L828,97.1 L840,97.9 L852,98.5 L864,98.9 L876,99.0 L888,98.8 L900,98.5 L912,97.8 L924,97.0 L936,96.0 L948,94.8 L960,93.3 L972,91.8 L984,90.0 L996,88.2 L1008,86.2 L1020,84.2 L1032,82.1 L1044,80.0 L1056,77.9 L1068,75.8 L1080,73.8 L1092,71.8 L1104,69.9 L1116,68.1 L1128,66.4 L1140,64.9 L1152,63.5 L1164,62.4 L1176,61.4 L1188,60.6 L1200,60.0 L1212,59.6 L1224,59.4 L1236,59.5 L1248,59.7 L1260,60.2 L1272,60.8 L1284,61.7 L1296,62.7 L1308,63.9 L1320,65.3 L1332,66.8 L1344,68.4 L1356,70.1 L1368,71.9 L1380,73.7 L1392,75.6 L1404,77.5 L1416,79.3 L1428,81.2 L1440,83.0 L1452,84.7 L1464,86.4 L1476,87.9 L1488,89.3 L1500,90.6"/>
+    <path class="b" d="M0,97.8 L12,97.3 L24,96.5 L36,95.5 L48,94.4 L60,93.0 L72,91.6 L84,90.0 L96,88.3 L108,86.5 L120,84.6 L132,82.7 L144,80.8 L156,78.9 L168,77.0 L180,75.1 L192,73.3 L204,71.6 L216,70.0 L228,68.5 L240,67.2 L252,65.9 L264,64.9 L276,64.0 L288,63.3 L300,62.7 L312,62.4 L324,62.2 L336,62.2 L348,62.4 L360,62.8 L372,63.3 L384,64.0 L396,64.9 L408,65.8 L420,67.0 L432,68.2 L444,69.5 L456,70.9 L468,72.3 L480,73.8 L492,75.3 L504,76.8 L516,78.3 L528,79.8 L540,81.3 L552,82.7 L564,84.0 L576,85.2 L588,86.3 L600,87.4 L612,88.3 L624,89.0 L636,89.7 L648,90.1 L660,90.5 L672,90.7 L684,90.7 L696,90.7 L708,90.4 L720,90.0 L732,89.5 L744,88.9 L756,88.2 L768,87.3 L780,86.4 L792,85.3 L804,84.2 L816,83.1 L828,81.9 L840,80.6 L852,79.4 L864,78.1 L876,76.9 L888,75.7 L900,74.5 L912,73.4 L924,72.3 L936,71.4 L948,70.5 L960,69.7 L972,69.0 L984,68.4 L996,68.0 L1008,67.6 L1020,67.4 L1032,67.3 L1044,67.3 L1056,67.5 L1068,67.8 L1080,68.1 L1092,68.6 L1104,69.2 L1116,69.9 L1128,70.7 L1140,71.5 L1152,72.4 L1164,73.4 L1176,74.4 L1188,75.4 L1200,76.5 L1212,77.6 L1224,78.6 L1236,79.7 L1248,80.7 L1260,81.7 L1272,82.6 L1284,83.4 L1296,84.2 L1308,85.0 L1320,85.6 L1332,86.1 L1344,86.6 L1356,86.9 L1368,87.1 L1380,87.3 L1392,87.3 L1404,87.2 L1416,87.0 L1428,86.7 L1440,86.4 L1452,85.9 L1464,85.3 L1476,84.7 L1488,84.0 L1500,83.2"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">消费电子 · 医疗器械 · ODM / OEM</div>
+      <h1>
+        <span class="l1">耳机、音箱、医疗设备</span>
+        <span class="l2">一个厂，从零件做到整机</span>
+      </h1>
+      <p class="lead">
+        河源源丰电子，港资制造企业，2004 年迁入河源。
+        自己开模、自己注塑、自己调声学，
+        <b>耳机、小音箱、喇叭、麦克风、运动摄录机、行车记录仪、负压呼吸机、血压计、心脏监测器</b>
+        都能从图纸交到货架。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-1" href="#products">看产品线
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-2" href="#process">看制造能力</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="crosshair"></div>
+        <div class="panel-hd">
+          <span>PRODUCT MATRIX / REV.02</span>
+          <span class="live"><i></i>YFE · PL-04</span>
+        </div>
+        <div class="pgrid">
+          <div class="pcell">
+            <span class="idx">01</span>
+            <span class="rd">40MM / DRV</span>
+            <div class="pic">
+              <svg viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M47 106V86a53 53 0 0 1 106 0v20"/>
+                <path d="M60 86a40 40 0 0 1 80 0" opacity=".3"/>
+                <rect x="28" y="96" width="38" height="56" rx="19"/>
+                <rect x="134" y="96" width="38" height="56" rx="19"/>
+                <path d="M40 112a12 12 0 0 1 0 24M160 112a12 12 0 0 0 0 24" opacity=".3"/>
+              </svg>
+            </div>
+            <div class="dim"></div>
+            <div class="pl"><b>耳机</b><span>Audio</span></div>
+          </div>
+
+          <div class="pcell">
+            <span class="idx">02</span>
+            <span class="rd">2.1 / CH</span>
+            <div class="pic">
+              <svg viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="64" y="24" width="72" height="116" rx="17"/>
+                <circle cx="100" cy="56" r="15"/>
+                <circle cx="100" cy="56" r="5" opacity=".4"/>
+                <g fill="currentColor" stroke="none" opacity=".4">
+                  <circle cx="84" cy="90" r="2.4"/><circle cx="100" cy="90" r="2.4"/><circle cx="116" cy="90" r="2.4"/>
+                  <circle cx="84" cy="104" r="2.4"/><circle cx="100" cy="104" r="2.4"/><circle cx="116" cy="104" r="2.4"/>
+                  <circle cx="84" cy="118" r="2.4"/><circle cx="100" cy="118" r="2.4"/><circle cx="116" cy="118" r="2.4"/>
+                </g>
+              </svg>
+            </div>
+            <div class="dim"></div>
+            <div class="pl"><b>小音箱</b><span>Speaker</span></div>
+          </div>
+
+          <div class="pcell">
+            <span class="idx">03</span>
+            <span class="rd">4K / 30F</span>
+            <div class="pic">
+              <svg viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="42" y="58" width="116" height="70" rx="12"/>
+                <circle cx="82" cy="93" r="20"/>
+                <circle cx="82" cy="93" r="9" opacity=".4"/>
+                <rect x="114" y="72" width="32" height="36" rx="3" opacity=".45"/>
+                <path d="M62 58V49h18v9" opacity=".45"/>
+                <path d="M158 74h7M158 93h7M158 112h7" opacity=".3"/>
+              </svg>
+            </div>
+            <div class="dim"></div>
+            <div class="pl"><b>摄录机</b><span>Imaging</span></div>
+          </div>
+
+          <div class="pcell">
+            <span class="idx">04</span>
+            <span class="rd">mmHg / BP</span>
+            <div class="pic">
+              <svg viewBox="0 0 200 170" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="26" y="50" width="92" height="74" rx="9"/>
+                <rect x="38" y="62" width="68" height="38" rx="3" opacity=".3"/>
+                <path d="M46 76h12l5-10 7 20 5-10h14" opacity=".9"/>
+                <path d="M46 92h22" opacity=".4"/>
+                <circle cx="48" cy="112" r="4.5" opacity=".5"/>
+                <circle cx="66" cy="112" r="4.5" opacity=".5"/>
+                <path d="M118 100h12c10 0 10 14 20 14"/>
+                <rect x="146" y="42" width="34" height="90" rx="16"/>
+                <path d="M154 60h18M154 114h18" opacity=".28"/>
+              </svg>
+            </div>
+            <div class="dim"></div>
+            <div class="pl"><b>医疗设备</b><span>Medical</span></div>
+          </div>
+        </div>
+        <div class="panel-ft">
+          <span>音频 · 影像 · 医疗，同一套制造体系</span>
+          <span>河源 · 源城</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <span class="lab">产品品类</span>
+      <ul>
+        <li>耳机</li>
+        <li>小音箱</li>
+        <li>喇叭 / 麦克风</li>
+        <li>海绵耳套</li>
+        <li>运动摄录机</li>
+        <li>行车记录仪</li>
+        <li>负压呼吸机</li>
+        <li>血压计 / 心电</li>
+      </ul>
+      <span class="more">支持 ODM / OEM / JDM</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 22 L12 19 L24 21 L36 14 L48 16 L60 9 L72 12 L84 6 L100 8 L100 28 L0 28 Z"/><path class="ln" d="M0 22 L12 19 L24 21 L36 14 L48 16 L60 9 L72 12 L84 6 L100 8"/></svg><span class="code">EST. / YEAR</span><b>2004</b><span>扎根河源，深耕制造</span></div>
+    <div class="stat rv"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 24 L14 20 L28 22 L42 15 L56 17 L70 10 L84 12 L100 5 L100 28 L0 28 Z"/><path class="ln" d="M0 24 L14 20 L28 22 L42 15 L56 17 L70 10 L84 12 L100 5"/></svg><span class="code">PATENT / IP</span><b>60+<i>项</i></b><span>累计授权专利</span></div>
+    <div class="stat rv"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 20 L16 18 L32 19 L48 12 L64 14 L80 8 L100 6 L100 28 L0 28 Z"/><path class="ln" d="M0 20 L16 18 L32 19 L48 12 L64 14 L80 8 L100 6"/></svg><span class="code">SOFTWARE / SW</span><b>8<i>项</i></b><span>软件著作权</span></div>
+    <div class="stat rv"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 23 L12 21 L24 17 L36 18 L48 13 L60 14 L72 9 L84 10 L100 5 L100 28 L0 28 Z"/><path class="ln" d="M0 23 L12 21 L24 17 L36 18 L48 13 L60 14 L72 9 L84 10 L100 5"/></svg><span class="code">HEADCOUNT / HC</span><b>200<i>人</i></b><span>研发与生产团队</span></div>
+  </div>
+</div>
+
+<section class="sec sec-b" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="sec-head" style="margin-bottom:30px">
+        <div class="kicker">About</div>
+        <h2>从一副海绵耳套做起，<br>做到整机与软件</h2>
+      </div>
+      <div class="body">
+        <p>
+          河源源丰电子有限公司成立于 2011 年，是一家港资制造企业。
+          往前追溯，团队 2004 年就迁到河源，在这片地方做了二十多年的电子产品。
+        </p>
+        <p>
+          我们最早做的是喇叭、麦克风、海绵耳套这类零部件，后来一步步做到
+          <strong>模具开发、注塑成型、整机组装、声学调校</strong>，
+          再到现在把固件、App 和云端服务也纳入交付范围——客户给一个想法，
+          我们交出一台可以上架的产品。
+        </p>
+        <p>
+          产品线从耳机、小音箱，延伸到运动摄录机、行车记录仪，
+          再到负压呼吸机、血压计、心脏监测器这类二类医疗器械。
+          跨度看着大，底下的能力是同一套：
+          <strong>结构、电子、声学、软件</strong>都得自己拿得住，模具和塑胶件也自己开。
+        </p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><div class="k">成立时间</div><div class="v">2011 年（前身 2004 年迁入河源）</div></div>
+      <div><div class="k">企业性质</div><div class="v">港资制造企业</div></div>
+      <div><div class="k">所在地</div><div class="v">河源大道南 205 号 · 对外经济开发区 D 栋</div></div>
+      <div><div class="k">主营方向</div><div class="v">音频 · 影像 · 医疗器械 · 塑胶模具</div></div>
+      <div><div class="k">医疗资质</div><div class="v">一类 / 二类医疗器械</div></div>
+      <div><div class="k">合作模式</div><div class="v">ODM · OEM</div></div>
+      <div><div class="k">员工规模</div><div class="v">约 200 人</div></div>
+      <div><div class="k">知识产权</div><div class="v">专利 60+ / 商标 17 / 软著 8</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-b" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Products</div>
+      <h2>四条产品线，覆盖听、看、测、造</h2>
+      <p>每条产品线都有成熟的平台方案，可在既有平台上做定制，也可以从结构开始重做。全系支持 ODM 与 OEM。</p>
+    </div>
+
+    <div class="cards">
+      <article class="card rv">
+        <div class="cg"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M6 26v8M16 18v16M26 22v12M36 8v26M46 14v20M56 4v30M66 16v18M76 20v14M86 10v24M96 24v10M106 18v16"/>
+    </svg></div>
+        <div class="no">01 / AUDIO</div>
+        <h3>音频产品</h3>
+        <div class="sub">耳机 · 小音箱 · 声学器件</div>
+        <p>
+          主力产品线。从喇叭单元、麦克风、海绵耳套这些零件，
+          到耳机、小音箱、MP3 播放器的整机，都在内部完成。
+        </p>
+        <ul>
+          <li>耳机、小音箱、MP3 播放器</li>
+          <li>喇叭单元与麦克风自制</li>
+          <li>海绵耳套、耳机配件配套</li>
+          <li>CE / TELEC / SGS 认证</li>
+        </ul>
+      </article>
+
+      <article class="card rv">
+        <div class="cg"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.3">
+      <circle cx="26" cy="20" r="13"/><circle cx="26" cy="20" r="6" opacity=".5"/>
+      <path d="M44 20h64M52 8v24M64 4v32M76 8v24" opacity=".5"/>
+      <path d="M96 13l13 7-13 7z" opacity=".75"/>
+    </svg></div>
+        <div class="no">02 / IMAGING</div>
+        <h3>数码影像</h3>
+        <div class="sub">运动摄录机 · 行车记录仪 · 数码录像机</div>
+        <p>
+          面向户外与车载场景。结构件自主开模，整机做过宽温、
+          抗振与长时间循环录影的验证。
+        </p>
+        <ul>
+          <li>运动摄录机、行车记录仪</li>
+          <li>数码录像机整机方案</li>
+          <li>循环录影与停车监控固件</li>
+          <li>车载宽温、抗振结构设计</li>
+        </ul>
+      </article>
+
+      <article class="card rv">
+        <div class="cg"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 24h18l7-14 10 26 9-16h14l6-8 7 14h9l6-6h34"/>
+      <path d="M0 33h120" opacity=".2"/>
+    </svg></div>
+        <div class="no">03 / MEDICAL</div>
+        <h3>医疗健康</h3>
+        <div class="sub">呼吸支持 · 监测 · 防护</div>
+        <p>
+          一类、二类医疗器械都在经营范围内。把消费电子的
+          成本控制能力，带到医疗级产品上。
+        </p>
+        <ul>
+          <li>负压呼吸机、血压计、心脏监测器</li>
+          <li>红外测温仪、医用消毒箱</li>
+          <li>口罩、护目镜、防护面罩</li>
+          <li>理疗康复与环保检测设备</li>
+        </ul>
+      </article>
+
+      <article class="card rv">
+        <div class="cg"><svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <rect x="6" y="12" width="34" height="22" rx="3"/>
+      <rect x="13" y="18" width="20" height="10" rx="2" opacity=".45"/>
+      <circle cx="72" cy="23" r="12"/>
+      <circle cx="72" cy="23" r="4.5" opacity=".5"/>
+      <path d="M72 7v4M72 35v4M56 23h4M84 23h4M61 12l3 3M80 31l3 3M83 12l-3 3M64 31l-3 3" opacity=".55"/>
+      <path d="M100 17h15M100 23h15M100 29h10" opacity=".35"/>
+    </svg></div>
+        <div class="no">04 / PLASTICS</div>
+        <h3>塑胶与模具</h3>
+        <div class="sub">开模 · 注塑 · 五金件</div>
+        <p>
+          自有模具与注塑能力，是前面三条产品线能控制成本和交期的底子。
+        </p>
+        <ul>
+          <li>塑胶模具自主开发</li>
+          <li>注塑成型与表面处理</li>
+          <li>五金电子制品</li>
+          <li>塑胶餐具、饰品盒、相册</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-b sec-band" id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Scenarios</div>
+      <h2>产品最终落到这些场景里</h2>
+      <p>
+        从车里、身上、家里，到医院和公共场所——同一套结构、电子与声学能力，
+        做成不同形态的产品。
+      </p>
+    </div>
+
+    <div class="scenes">
+      <div class="scene rv">
+        <div class="sicon"><svg viewBox="0 0 24 24"><path d="M4 15V9l2-4h12l2 4v6"/><path d="M2 15h20v3.5H2z"/><circle cx="7" cy="20.6" r="1.6"/><circle cx="17" cy="20.6" r="1.6"/></svg></div><h4>通勤车载<i>01</i></h4>
+        <p>行车记录仪、循环录影、停车监控</p>
+      </div>
+      <div class="scene rv">
+        <div class="sicon"><svg viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-12h-6z"/></svg></div><h4>运动户外<i>02</i></h4>
+        <p>运动摄录机、防水结构、稳固佩戴</p>
+      </div>
+      <div class="scene rv">
+        <div class="sicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></div><h4>居家娱乐<i>03</i></h4>
+        <p>小音箱、耳机、MP3 播放器</p>
+      </div>
+      <div class="scene rv">
+        <div class="sicon"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 2-6 2 3h7"/></svg></div><h4>医疗护理<i>04</i></h4>
+        <p>血压计、心脏监测器、负压呼吸机</p>
+      </div>
+      <div class="scene rv">
+        <div class="sicon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></svg></div><h4>公共卫生<i>05</i></h4>
+        <p>红外测温仪、口罩、护目镜、消毒箱</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-b" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Manufacturing</div>
+      <h2>六道工序，都在自己厂里</h2>
+      <p>从开模到出货不外发。中间任何一道出问题，都能当场停下来查，不用等供应商回话。</p>
+    </div>
+
+    <div class="flow">
+      <div class="step rv">
+        <div class="n">01</div><h4>模具开发</h4>
+        <p>塑胶模、硅胶模自主开模，支持曲面造型。</p>
+      </div>
+      <div class="step rv">
+        <div class="n">02</div><h4>注塑成型</h4>
+        <p>双色注塑、包胶、超声焊接，结构件一次成型。</p>
+      </div>
+      <div class="step rv">
+        <div class="n">03</div><h4>贴片组装</h4>
+        <p>主板贴装与功能测试，电池与声学单元上料防错。</p>
+      </div>
+      <div class="step rv">
+        <div class="n">04</div><h4>整机装配</h4>
+        <p>结构件、单元、电池装配，逐台绑定序列号。</p>
+      </div>
+      <div class="step rv">
+        <div class="n">05</div><h4>声学与可靠性</h4>
+        <p>频响测试、跌落、盐雾、高低温与老化验证。</p>
+      </div>
+      <div class="step rv">
+        <div class="n">06</div><h4>认证与出货</h4>
+        <p>CE / TELEC / SGS 送检，随货提供质检报告。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-b" id="quality">
+  <div class="wrap quality">
+    <div>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="kicker">Credentials</div>
+        <h2>资质不是摆设，<br>是接单的门槛</h2>
+        <p>
+          国家高新技术企业、广东省专精特新中小企业——这两项认定要看研发投入、
+          专利数量和技术转化，不是交钱就能拿。
+        </p>
+        <p>
+          截至 2026 年，公司累计授权专利 60 余项、软件著作权 8 项，
+          方向集中在声学结构、影像模组与医疗监测。
+        </p>
+      </div>
+    </div>
+
+    <div class="certs">
+      <div class="cert"><b>国家高新技术企业</b><span>2025 年认定，有效期至 2028 年</span></div>
+      <div class="cert"><b>广东省专精特新</b><span>省级中小企业认定</span></div>
+      <div class="cert"><b>科技型中小企业</b><span>国家级入库</span></div>
+      <div class="cert"><b>创新型中小企业</b><span>省级认定</span></div>
+      <div class="cert"><b>CE</b><span>欧盟市场准入</span></div>
+      <div class="cert"><b>TELEC</b><span>日本无线电设备认证</span></div>
+      <div class="cert"><b>SGS</b><span>第三方检测报告</span></div>
+      <div class="cert"><b>一 / 二类医疗器械</b><span>生产与销售资质</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Contact</div>
+      <h2>有产品想做？<br>先聊聊想法</h2>
+      <p class="lead">从概念到量产，我们可以从结构、电子或声学任一层介入。两个工作日内回复。</p>
+
+      <div class="info">
+        <div><div class="k">公司地址</div><div class="v">广东省河源市河源大道南 205 号<br>河源市对外经济开发区 D 栋</div></div>
+        <div><div class="k">官方网站</div><div class="v">www.idalbum.com.cn</div></div>
+        <div><div class="k">合作模式</div><div class="v">ODM · OEM · JDM</div></div>
+        <div><div class="k">工作时间</div><div class="v">周一至周五 08:00 – 17:30</div></div>
+      </div>
+    </div>
+
+    <form onsubmit="event.preventDefault();this.querySelector('.submit').textContent='已收到，我们会尽快联系你';">
+      <div class="field">
+        <label>称呼</label>
+        <input type="text" placeholder="怎么称呼你">
+      </div>
+      <div class="field">
+        <label>联系方式</label>
+        <input type="text" placeholder="邮箱或手机号">
+      </div>
+      <div class="field">
+        <label>需求描述</label>
+        <textarea placeholder="产品形态、目标市场、预计数量、期望交付时间"></textarea>
+      </div>
+      <button class="submit" type="submit">提交需求</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="11" cy="11" r="9" opacity=".45"/>
+        <circle cx="11" cy="11" r="1.8" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>© 2026 河源源丰电子有限公司 · Heyuan Yuanfeng Electronic Co., Ltd.</span>
+    </div>
+    <div class="links">
+      <a href="#about">关于</a>
+      <a href="#products">产品</a>
+      <a href="#process">制造</a>
+      <a href="#quality">资质</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  var onScroll = function(){
+    if (window.scrollY > 8) nav.classList.add('stuck');
+    else nav.classList.remove('stuck');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+    var fired = false;
+    var io = new IntersectionObserver(function(entries){
+      fired = true;
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.1, rootMargin:'0px 0px -6% 0px'});
+
+    var vh = window.innerHeight;
+    items.forEach(function(el){
+      if (el.getBoundingClientRect().top < vh * 0.94) el.classList.add('in');
+      else io.observe(el);
+    });
+
+    setTimeout(function(){
+      if (!fired) items.forEach(function(el){ el.classList.add('in'); });
+    }, 1200);
+  }
+</script>
+</body>
+</html>

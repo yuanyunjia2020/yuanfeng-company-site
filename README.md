@@ -2,17 +2,20 @@
 
 河源源丰电子有限公司企业介绍页的前端演示。纯静态、单文件、零外链依赖，双击 HTML 即可打开，不需要构建、不需要联网。
 
-![深色设备界面首屏](preview-hero.png)
+![产品实物陈列首屏](preview-object.png)
 
 ## 页面清单
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | **深色设备界面（默认）**：深蓝黑底 + 亮青蓝信号色，动态声波、扫描线、取景框、自检读数、监控曲线、流动光点 |
+| `index.html` | **产品实物陈列（默认 / 本轮主推）**：冷灰无彩色底，头戴耳机实物渲染作首屏主角，四条产品线各配实物图并左右交替；GitHub Pages 根路径即打开此版 |
+| `index-object.html` | 主推版的独立留档，内容与 `index.html` 完全一致，不依赖任何主题参数 |
+| `index-dark.html` | **深色设备界面（旧默认版留档）**：深蓝黑底 + 亮青蓝信号色，动态声波、扫描线、取景框、自检读数、监控曲线、流动光点 |
 | `index-light.html` | **浅色科技蓝灰（独立保留版）**：同一套网格、等宽字体与技术可视化，底色反白并做了白底适配 |
-| `compare.html` | 三套配色对比页，点击缩略图可进入对应版本 |
+| `index-editorial.html` | **企业档案 · 编辑式**：象牙底、墨黑、黄铜点缀、衬线数字与细线表格 |
+| `compare.html` | 五套方案对比页，点击缩略图可进入对应版本 |
 
-`index.html` 另支持 URL 参数换肤：`?theme=light`（浅色科技蓝灰）、`?theme=paper`（暖骨白）、`?theme=cool`（水泥冷灰）、`?hero=dark`（深色首屏）。
+`index-dark.html` 另支持 URL 参数换肤：`?theme=light`（浅色科技蓝灰）、`?theme=paper`（暖骨白）、`?theme=cool`（水泥冷灰）、`?hero=dark`（深色首屏）。
 
 ## 业务范围
 
@@ -33,9 +36,11 @@
 
 <https://yuanyunjia2020.github.io/yuanfeng-company-site/>
 
-- `/` → 深色设备界面
+- `/` → 产品实物陈列（主推）
+- `/index-dark.html` → 深色设备界面（旧默认版）
 - `/index-light.html` → 浅色科技蓝灰
-- `/compare.html` → 配色对比
+- `/index-editorial.html` → 企业档案编辑式
+- `/compare.html` → 版本对比
 
 ## 本地运行
 
@@ -49,11 +54,11 @@ python -m http.server 8090
 
 ## 技术说明
 
-- 原生 HTML / CSS / JS，无框架、无 CDN、无字体外链；产品图形与技术可视化均为内联 SVG + CSS 动画
-- 配色集中在 `:root` CSS 变量，换肤不动一行布局与文案
-- 首屏直接给出产品品类与产品线稿，进页面第一眼即可看懂主营业务
+- 原生 HTML / CSS / JS，无框架、无 CDN、无字体外链；产品实物图与技术可视化均为内联 SVG + CSS
+- 主推版全页无彩色，仅用冷灰底、墨黑文字与白色面板建立层级；视觉主角是有材质与投影的产品实物图
+- 首屏直接给出产品品类与实物大图，进页面第一眼即可看懂主营业务
 - 响应式：768 / 1024 / 1280 / 1440 / 1920 均无横向溢出，主标题保持单行
-- 尊重 `prefers-reduced-motion`，系统关闭动效时全部静止
+- 尊重 `prefers-reduced-motion`，系统关闭动效时全部静止；含 skip link、键盘焦点与语义化标题层级
 
 ## 说明
 

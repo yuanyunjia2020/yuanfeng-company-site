@@ -2,94 +2,149 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>配色 · 源丰电子</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>版本对比 · 源丰电子</title>
+<meta name="theme-color" content="#eff0ee">
 <style>
+  :root{
+    --ground:#eff0ee;--surface:#ffffff;--ink:#161a1c;
+    --body:#394144;--muted:#6d7677;--line:#d9ddda;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
   body{
-    background:#050a0f;color:#e7e9ec;min-height:100vh;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;padding:64px 44px 80px;line-height:1.7;
+    background:var(--ground);color:var(--ink);min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.8;
+    padding:clamp(38px,6vw,76px) clamp(22px,5vw,72px) 80px;
   }
-  .head{max-width:1330px;margin:0 auto 44px}
-  .kicker{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6f8292;font-weight:600;margin-bottom:16px}
-  h1{font-size:29px;font-weight:620;letter-spacing:-.02em}
-  .head p{margin-top:14px;font-size:14.5px;color:#8a99a6;max-width:56em}
-  .grid{max-width:1330px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .col{display:flex;flex-direction:column}
-  .col-top{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
-  .num{font-size:11px;letter-spacing:.14em;color:#5d7182;font-weight:600;font-family:ui-monospace,Consolas,monospace}
-  .name{font-size:16.5px;font-weight:600;letter-spacing:.01em}
-  .badge{font-size:10px;letter-spacing:.1em;color:#9bd8ff;border:1px solid #2c6188;border-radius:2px;padding:2px 8px;margin-left:auto}
-  .badge.keep{color:#a8d8b0;border-color:#2f6b45}
-  .desc{font-size:13px;color:#8797a4;margin-bottom:18px;line-height:1.68;min-height:66px}
-  a.shot{display:block;position:relative;min-height:210px;border:1px solid #25313b;border-radius:3px;overflow:hidden;transition:border-color .25s,transform .25s;background:#0d0f12}
-  a.shot:hover{border-color:#4d7a9c;transform:translateY(-2px)}
-  a.shot img{display:block;width:100%;height:auto}
-  a.shot .ph{
-    display:none;position:absolute;inset:0;
-    flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    padding:20px;text-align:center;
-    font-size:11px;letter-spacing:.14em;
-    font-family:ui-monospace,Consolas,monospace;
+  a,button{touch-action:manipulation}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .head{border-bottom:1px solid var(--ink);padding-bottom:clamp(26px,3vw,40px);margin-bottom:clamp(36px,5vw,62px)}
+  h1{font-size:clamp(29px,3.4vw,46px);font-weight:500;letter-spacing:-.045em;line-height:1.25}
+  .head p{margin-top:18px;font-size:15px;color:var(--body);max-width:56em;line-height:1.95}
+
+  .lead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,68px);
+    align-items:center;margin-bottom:clamp(44px,6vw,72px)}
+  .lead h2{font-size:clamp(23px,2.5vw,33px);font-weight:500;letter-spacing:-.038em;line-height:1.3}
+  .badge{display:inline-block;vertical-align:middle;margin-left:12px;font-size:11.5px;font-weight:500;
+    letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);padding:3px 10px;background:var(--surface)}
+  .lead p{margin-top:20px;font-size:14.5px;color:var(--body);line-height:1.95}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .chip{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:4px 11px;background:var(--surface)}
+  .open{display:inline-block;margin-top:28px;font-size:14.5px;font-weight:500;position:relative;padding-bottom:5px}
+  .open::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;
+    transform:scaleX(1);transform-origin:left;transition:transform .3s}
+  .open:hover::after{transform:scaleX(0);transform-origin:right}
+  .shot{display:block;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .ph{display:none;padding:58px 20px;text-align:center;font-size:13px;color:var(--muted);background:var(--surface)}
+  .shot img.miss{display:none}
+  .shot img.miss+.ph{display:block}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px);
+    border-top:1px solid var(--ink);padding-top:clamp(32px,4vw,48px)}
+  .col h3{font-size:19px;font-weight:500;letter-spacing:-.025em}
+  .col p{margin-top:10px;font-size:13.5px;color:var(--body);line-height:1.85;min-height:3.7em}
+  .col a.shot{margin-top:18px}
+  .col .file{margin-top:10px;font-size:12px;color:var(--muted)}
+
+  .foot{margin-top:clamp(46px,6vw,72px);padding-top:24px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);line-height:1.95}
+  .foot b{color:var(--ink);font-weight:500}
+  @media(max-width:900px){
+    .lead{grid-template-columns:1fr;gap:28px}
+    .grid{grid-template-columns:1fr;gap:34px}
+    .col p{min-height:0}
   }
-  a.shot .ph b{font-size:20px;font-weight:500;letter-spacing:.02em}
-  a.shot img.miss{display:none}
-  a.shot img.miss+.ph{display:flex}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .tag{font-size:11px;color:#8b9ca9;border:1px solid #26333d;border-radius:2px;padding:3px 9px;font-family:ui-monospace,Consolas,monospace}
-  .go{margin-top:12px;font-size:12px;color:#5d7182;font-family:ui-monospace,Consolas,monospace}
-  .foot{max-width:1330px;margin:56px auto 0;padding-top:26px;border-top:1px solid #1e2a33;font-size:12.5px;color:#6d7e8b}
-  .foot b{color:#9fb2c0;font-weight:500}
-  @media (max-width:900px){body{padding:40px 20px 60px}.grid{grid-template-columns:1fr;gap:34px}.desc{min-height:0}}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="head">
-  <div class="kicker">Color System</div>
-  <h1>当前定稿：深色设备界面</h1>
-  <p>内容一字未动，只加视觉层：声波、扫描线、取景框、自检读数、监控曲线、流动光点、技术图形。<b>浅色科技蓝灰已单独导出为一份独立文件</b>，与深色版互不影响，点任意一张可打开可交互版本。</p>
-</div>
+  <div class="head">
+    <h1>主推：产品实物陈列</h1>
+    <p>
+      这一版按「反模板」方法重做。前几版反复被否的原因不是不够精致，而是都落在同一批
+      AI 默认审美里：暖米白配衬线、深色配亮色、细线表格、等宽编号、全大写标签、逐段淡入。
+      新版把视觉语言换回题材本身——用有体积、材质和投影的产品实物图作唯一主角，
+      全页无彩色，编号只留给确实是序列的六道工序。五版共用同一份真实业务文案。
+    </p>
+  </div>
 
-<div class="grid">
-  <div class="col">
-    <div class="col-top"><span class="num">01</span><span class="name">深色设备界面</span><span class="badge">当前默认</span></div>
-    <div class="desc">深蓝黑底 + 亮青蓝信号色。网格、动态声波、扫描线、发光产品图与自检读数，像一台开机的测试仪器。</div>
+  <div class="lead">
+    <div>
+      <h2>产品实物陈列<span class="badge">本轮主推</span></h2>
+      <p>
+        首屏右侧是一幅头戴耳机实物渲染（金属环、网布耳罩、地面投影），四条产品线各配一幅
+        实物图并做左右交替；关键数字内嵌进一句叙述，而不是四个并排卡片；
+        场景、工序、资质去掉编号与格子，只留排版层级。整页只有一次首屏入场，没有滚动淡入和逐卡悬停。
+      </p>
+      <div class="chips">
+        <span class="chip">#EFF0EE</span><span class="chip">#161A1C</span>
+        <span class="chip">无彩色</span><span class="chip">实物渲染</span><span class="chip">零外链单文件</span>
+      </div>
+      <a class="open" href="index.html">打开主推版本</a>
+    </div>
     <a class="shot" href="index.html">
-      <img src="theme-tech.png" alt="深色设备界面（当前默认）" onerror="this.classList.add('miss')">
-      <span class="ph" style="background:linear-gradient(150deg,#0a141d,#162838);color:#8fb6d4"><b>深色设备界面</b>DEVICE UI · 点击打开</span>
+      <img src="theme-object.png" alt="产品实物陈列（本轮主推）" onerror="this.classList.add('miss')">
+      <span class="ph">产品实物陈列 · 点击打开</span>
     </a>
-    <div class="tags"><span class="tag">#070D13</span><span class="tag">#4DB8FF</span><span class="tag">#0D1A24</span></div>
-    <div class="go">index.html</div>
   </div>
 
-  <div class="col">
-    <div class="col-top"><span class="num">02</span><span class="name">浅色科技蓝灰</span><span class="badge keep">独立保留版</span></div>
-    <div class="desc">同一套网格、等宽字体与技术可视化，底色反白并做了白底适配。已固化为独立文件，深色版后续改动不会影响它；像产品规格书，克制、适合长文阅读与打印。</div>
-    <a class="shot" href="index-light.html">
-      <img src="theme-light.png" alt="浅色科技蓝灰（独立保留版）" onerror="this.classList.add('miss')">
-      <span class="ph" style="background:linear-gradient(150deg,#eef2f5,#dbe7ef);color:#155c96"><b>浅色科技蓝灰</b>LIGHT TECH · 点击打开</span>
-    </a>
-    <div class="tags"><span class="tag">#EEF2F5</span><span class="tag">#155C96</span><span class="tag">#0A1219</span></div>
-    <div class="go">index-light.html</div>
+  <div class="grid">
+    <div class="col">
+      <h3>企业档案 · 编辑式</h3>
+      <p>象牙纸底、墨黑、黄铜点缀、衬线数字与细线表格。克制、有年份感，但撞了「暖米白 + 衬线 display」模板特征。</p>
+      <a class="shot" href="index-editorial.html">
+        <img src="theme-editorial.png" alt="企业档案编辑式" onerror="this.classList.add('miss')">
+        <span class="ph">企业档案编辑式 · 点击打开</span>
+      </a>
+      <div class="file">index-editorial.html</div>
+    </div>
+
+    <div class="col">
+      <h3>深色设备界面</h3>
+      <p>深蓝黑底、动态声波、扫描线、取景框、自检读数与监控曲线。元素最丰富，也最容易读成演示 Demo。</p>
+      <a class="shot" href="index-dark.html">
+        <img src="theme-tech.png" alt="深色设备界面" onerror="this.classList.add('miss')">
+        <span class="ph">深色设备界面 · 点击打开</span>
+      </a>
+      <div class="file">index-dark.html</div>
+    </div>
+
+    <div class="col">
+      <h3>浅色科技蓝灰</h3>
+      <p>冷蓝灰底、白面板、等宽编号与规格书式刻度。已固化为独立文件，深色版后续改动不会影响它。</p>
+      <a class="shot" href="index-light.html">
+        <img src="theme-light.png" alt="浅色科技蓝灰" onerror="this.classList.add('miss')">
+        <span class="ph">浅色科技蓝灰 · 点击打开</span>
+      </a>
+      <div class="file">index-light.html</div>
+    </div>
+
+    <div class="col">
+      <h3>暖骨白</h3>
+      <p>米白纸底、白卡浮起。印刷画册感，温和有年份，适合强调「二十年手艺」。</p>
+      <a class="shot" href="index-dark.html?theme=paper">
+        <img src="theme-paper.png" alt="暖骨白" onerror="this.classList.add('miss')">
+        <span class="ph">暖骨白 · 点击打开</span>
+      </a>
+      <div class="file">index-dark.html?theme=paper</div>
+    </div>
   </div>
 
-  <div class="col">
-    <div class="col-top"><span class="num">03</span><span class="name">暖骨白</span></div>
-    <div class="desc">米白纸底、白卡浮起。印刷画册感，温和有年份，适合强调「二十年手艺」。</div>
-    <a class="shot" href="index.html?theme=paper">
-      <img src="theme-paper.png" alt="暖骨白备选" onerror="this.classList.add('miss')">
-      <span class="ph" style="background:linear-gradient(150deg,#f2efe9,#e7e2d9);color:#1b4b73"><b>暖骨白</b>WARM PAPER · 点击打开</span>
-    </a>
-    <div class="tags"><span class="tag">#F2EFE9</span><span class="tag">#1B4B73</span><span class="tag">#131210</span></div>
-    <div class="go">index.html?theme=paper</div>
+  <div class="foot">
+    <b>index.html</b> 现已替换为产品实物陈列版（本轮主推，也是 GitHub Pages 默认页），
+    原深色设备界面另存为 <b>index-dark.html</b>；<b>index-object.html</b> 为主推版的独立留档。
+    深色版仍保留 <b>?theme=light</b> / <b>?theme=paper</b> / <b>?theme=cool</b> / <b>?hero=dark</b> 参数切换，
+    <b>index-light.html</b> 为已固化的浅色独立版。
+    五版内容一致，均按公开经营范围重写；页面内所有数字、资质与地址沿用现有文案，未核实项保持原值。
   </div>
+
 </div>
-
-<div class="foot">
-  <b>index-light.html</b> 是独立的浅色科技蓝灰版，默认锁定浅色，内容与深色版完全一致。<b>index.html</b> 仍保留 <b>?theme=light</b> / <b>?theme=paper</b> / <b>?theme=cool</b> / <b>?hero=dark</b> 参数切换；两版共用同一套布局与文案，互不影响。
-</div>
-
 </body>
 </html>

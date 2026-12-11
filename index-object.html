@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>河源源丰电子 · 耳机、音箱与医疗设备的制造厂</title>
+<meta name="description" content="河源源丰电子有限公司，港资制造企业。耳机、小音箱、运动摄录机、负压呼吸机、血压计、心脏监测器，从零件到整机，一家厂做完。">
+<meta name="theme-color" content="#eff0ee">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --ground:#eff0ee;
+    --surface:#ffffff;
+    --sink:#e7e9e6;
+    --ink:#161a1c;
+    --body:#394144;
+    --muted:#6d7677;
+    --line:#d9ddda;
+    --deep:#1b2325;
+    --deep-ink:#eef1ef;
+    --ease:cubic-bezier(.2,.7,.3,1);
+    --gut:clamp(24px,5vw,84px);
+    --maxw:1280px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  a,button,input,textarea{touch-action:manipulation}
+  [id]{scroll-margin-top:96px}
+  h1,h2,h3{text-wrap:balance}
+  body{
+    background:var(--ground);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.85;letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:#c9d2d0;color:var(--ink)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 20px;font-size:14px}
+  .skip:focus{left:16px;top:12px}
+
+  /* ---------- 导航 ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(239,240,238,.9);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s var(--ease);
+  }
+  .nav.stuck{border-bottom-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;height:74px;gap:36px}
+  .logo{display:flex;align-items:baseline;gap:11px;font-size:19px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .logo span{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+  .menu{display:flex;gap:30px;margin-left:auto}
+  .menu a{font-size:14px;color:var(--body);position:relative;padding:4px 0}
+  .menu a::after,.txtlink::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;
+    transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease);
+  }
+  .menu a:hover::after,.txtlink:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-cta{font-size:14px;font-weight:500;position:relative;padding:4px 0;white-space:nowrap}
+  .nav-cta::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(1);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav-cta:hover::after{transform:scaleX(0);transform-origin:right}
+
+  /* ---------- 首屏 ---------- */
+  .hero{overflow:hidden;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,7vw,100px)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .hero h1{
+    font-size:clamp(38px,4vw,58px);font-weight:500;letter-spacing:-.055em;line-height:1.12;
+    white-space:nowrap;
+  }
+  .hero .sub{margin-top:22px;font-size:clamp(19px,1.9vw,26px);font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+  .hero .lead{margin-top:24px;max-width:34em;color:var(--body);font-size:15.5px;line-height:1.95}
+  .hero .lead b{font-weight:600;color:var(--ink)}
+  .hero-links{margin-top:38px;display:flex;gap:34px;flex-wrap:wrap}
+  .txtlink{position:relative;font-size:15px;font-weight:500;padding-bottom:5px}
+
+  .hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:420px}
+  .hero-art svg{width:100%;height:auto}
+
+  /* 首屏唯一一次入场 */
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes appear{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:none}}
+  .hero-copy>*{animation:rise .85s var(--ease) both}
+  .hero-copy>*:nth-child(2){animation-delay:.09s}
+  .hero-copy>*:nth-child(3){animation-delay:.17s}
+  .hero-copy>*:nth-child(4){animation-delay:.25s}
+  .hero-art{animation:appear 1.15s var(--ease) .12s both}
+
+  /* ---------- 品类带 ---------- */
+  .catalogue{background:var(--surface);padding:38px 0 40px}
+  .catalogue .wrap{display:flex;gap:clamp(28px,5vw,72px);align-items:baseline;flex-wrap:wrap}
+  .catalogue .cap{font-size:14px;color:var(--muted);white-space:nowrap}
+  .catalogue ul{list-style:none;display:flex;gap:clamp(16px,2.1vw,30px);flex-wrap:wrap;max-width:64em}
+  .catalogue li{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+
+  /* ---------- 通用区块 ---------- */
+  .sec{padding:clamp(80px,10vw,140px) 0}
+  .eyebrow-none{display:none}
+  h2{font-size:clamp(29px,3.35vw,46px);font-weight:500;letter-spacing:-.042em;line-height:1.25}
+  h3{font-size:clamp(21px,2.1vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.35}
+  .lede{margin-top:20px;max-width:40em;color:var(--body);font-size:16px;line-height:1.95}
+
+  /* ---------- 关于 ---------- */
+  .about{background:var(--surface)}
+  .facts-sentence{
+    margin-top:clamp(48px,6vw,76px);padding-top:clamp(36px,4vw,52px);border-top:1px solid var(--line);
+    font-size:clamp(20px,2.35vw,32px);font-weight:400;letter-spacing:-.028em;line-height:1.7;max-width:29em;
+  }
+  .facts-sentence em{font-style:normal;font-weight:600;letter-spacing:-.04em}
+  .about-grid{margin-top:clamp(52px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,110px)}
+  .about-grid p{color:var(--body);font-size:15.5px;line-height:2.05;margin-bottom:1.25em}
+  .about-grid p:last-child{margin-bottom:0}
+  .about-grid p strong{font-weight:600;color:var(--ink)}
+  dl.facts{display:grid;gap:0}
+  dl.facts>div{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;align-items:baseline}
+  dl.facts>div:first-child{padding-top:0}
+  dl.facts dt{font-size:13.5px;color:var(--muted)}
+  dl.facts dd{font-size:15px;line-height:1.7}
+
+  /* ---------- 产品线：图文交替 ---------- */
+  .lines{background:var(--ground)}
+  .line-row{
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:clamp(36px,6vw,90px);align-items:center;
+    padding:clamp(44px,5vw,68px) 0;border-bottom:1px solid var(--line);
+  }
+  .line-row:first-of-type{border-top:1px solid var(--line)}
+  .line-art{
+    background:var(--surface);display:flex;align-items:center;justify-content:center;
+    min-height:clamp(230px,25vw,320px);padding:26px;
+  }
+  .line-art svg{width:min(100%,360px);height:auto}
+  .line-text .lname{font-size:clamp(24px,2.6vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1.25}
+  .line-text .lsub{margin-top:10px;font-size:14px;color:var(--muted)}
+  .line-text p{margin-top:22px;color:var(--body);font-size:15.5px;line-height:1.95;max-width:36em}
+  .line-text ul{list-style:none;margin-top:22px;display:grid;gap:9px}
+  .line-text li{font-size:14.5px;color:var(--body);padding-left:18px;position:relative}
+  .line-text li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:#a9b2af}
+
+  /* ---------- 场景 ---------- */
+  .scenes{background:var(--sink)}
+  .scene-row{margin-top:clamp(50px,6vw,76px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+  .scene-item h3{font-size:clamp(23px,2.35vw,32px);font-weight:500;letter-spacing:-.035em;line-height:1.3}
+  .scene-item p{margin-top:14px;font-size:13.5px;line-height:1.85;color:var(--body);max-width:13em}
+
+  /* ---------- 工序（唯一使用编号处，内容确为序列） ---------- */
+  .flow{margin-top:clamp(50px,6vw,76px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2.4vw,34px)}
+  .step .n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .step h3{margin-top:16px;font-size:16px;font-weight:600;letter-spacing:-.015em}
+  .step p{margin-top:10px;font-size:13px;line-height:1.8;color:var(--body)}
+
+  /* ---------- 资质 ---------- */
+  .quality{background:var(--surface)}
+  .certs{margin-top:clamp(50px,6vw,76px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,7vw,110px)}
+  .cert{padding:20px 0;border-bottom:1px solid var(--line)}
+  .cert h3{font-size:16.5px;font-weight:500;letter-spacing:-.01em}
+  .cert p{margin-top:6px;font-size:13.5px;color:var(--muted)}
+
+  /* ---------- 联系 ---------- */
+  .contact{background:var(--deep);color:var(--deep-ink)}
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,7vw,110px)}
+  .contact h2{color:#fff}
+  .contact .lede{color:rgba(238,241,239,.66)}
+  .cinfo{margin-top:clamp(40px,5vw,62px);display:grid;gap:0}
+  .cinfo>div{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.13);display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;align-items:baseline}
+  .cinfo dt{font-size:13px;color:rgba(238,241,239,.5)}
+  .cinfo dd{font-size:14.5px;line-height:1.75}
+  form{margin-top:clamp(44px,5vw,64px);display:grid;gap:22px}
+  .field label{display:block;font-size:13px;color:rgba(238,241,239,.55);margin-bottom:9px}
+  .field input,.field textarea{
+    width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    color:#fff;padding:13px 15px;font:inherit;font-size:14.5px;border-radius:2px;outline:none;
+    transition:border-color .25s var(--ease),background .25s var(--ease);
+  }
+  .field textarea{min-height:118px;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.1)}
+  .field input:focus-visible,.field textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(238,241,239,.32)}
+  .submit{
+    justify-self:start;margin-top:4px;background:#fff;color:#161a1c;border:0;
+    padding:14px 30px;font:inherit;font-size:14.5px;font-weight:600;border-radius:2px;cursor:pointer;
+    transition:transform .25s var(--ease),background .25s var(--ease);
+  }
+  .submit:hover{background:#d7dedb;transform:translateY(-2px)}
+  .submit:active{transform:none}
+
+  footer{background:var(--deep);color:rgba(238,241,239,.45);border-top:1px solid rgba(255,255,255,.1);padding:30px 0;font-size:12.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:rgba(238,241,239,.6)}
+  footer .fl{display:flex;gap:22px}
+
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .contact :focus-visible{outline-color:#fff}
+
+  /* ---------- 响应式 ---------- */
+  @media(max-width:1000px){
+    .hero .wrap{grid-template-columns:1fr;gap:44px}
+    .hero-art{min-height:0;max-width:620px}
+    .hero h1{white-space:normal}
+    .about-grid,.contact .wrap{grid-template-columns:1fr;gap:52px}
+    .line-row,.line-row.flip{grid-template-columns:1fr;gap:30px}
+    .line-row .line-art,.line-row.flip .line-art{order:1}
+    .line-row .line-text,.line-row.flip .line-text{order:2}
+    .line-art{min-height:240px}
+    .scene-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+    .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+  }
+  @media(max-width:720px){
+    .nav .wrap{height:64px;gap:14px}
+    .logo span{display:none}
+    .menu{display:none}
+    .nav-cta{margin-left:auto}
+    .hero{padding-top:44px;padding-bottom:44px}
+    .hero .wrap{gap:30px}
+    .hero h1{font-size:clamp(29px,7.5vw,42px);letter-spacing:-.045em}
+    .hero .sub{font-size:18px;margin-top:16px}
+    .hero .lead{margin-top:18px;font-size:15px}
+    .hero-links{margin-top:26px;gap:26px}
+    .sec{padding:70px 0}
+    .catalogue .wrap{gap:14px}
+    .catalogue ul{gap:12px 20px}
+    .catalogue li{font-size:14.5px}
+    dl.facts>div{grid-template-columns:1fr;gap:3px}
+    .scene-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+    .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+    .certs{grid-template-columns:1fr}
+    .cinfo>div{grid-template-columns:1fr;gap:3px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    .nav{position:static}
+    .hero-copy>*,.hero-art{animation:none!important;opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" translate="no">源丰电子 <span>Heyuan Yuanfeng Electronic</span></a>
+    <div class="menu">
+      <a href="#about">关于</a>
+      <a href="#products">产品</a>
+      <a href="#scenes">场景</a>
+      <a href="#process">制造</a>
+      <a href="#quality">资质</a>
+    </div>
+    <a class="nav-cta" href="#contact">洽谈合作</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>耳机、音箱、医疗设备</h1>
+      <p class="sub">从零件到整机，一家厂做完</p>
+      <p class="lead">河源源丰电子，港资制造企业，2004 年迁入河源。自己开模、自己注塑、自己调声学，<b>耳机、小音箱、喇叭、麦克风、运动摄录机、行车记录仪、负压呼吸机、血压计、心脏监测器</b>都能从图纸交到货架。</p>
+      <div class="hero-links">
+        <a class="txtlink" href="#products">看产品线</a>
+        <a class="txtlink" href="#process">看制造能力</a>
+      </div>
+    </div>
+
+    <!-- 产品实物：有体积、材质、投影。全页唯一的"大胆"元素 -->
+    <div class="hero-art" aria-label="头戴耳机产品图" role="img">
+      <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hband" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6a7072"/><stop offset=".28" stop-color="#3b4244"/>
+            <stop offset=".72" stop-color="#1e2426"/><stop offset="1" stop-color="#111618"/>
+          </linearGradient>
+          <linearGradient id="hbandIn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0e1315"/><stop offset="1" stop-color="#2b3133"/>
+          </linearGradient>
+          <radialGradient id="cup" cx=".3" cy=".24" r=".9">
+            <stop offset="0" stop-color="#777e7f"/><stop offset=".38" stop-color="#3c4345"/>
+            <stop offset=".78" stop-color="#1c2224"/><stop offset="1" stop-color="#0e1214"/>
+          </radialGradient>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e0d6bd"/><stop offset=".22" stop-color="#9d937c"/>
+            <stop offset=".5" stop-color="#d8cfb6"/><stop offset=".76" stop-color="#7d7666"/>
+            <stop offset="1" stop-color="#c3b99f"/>
+          </linearGradient>
+          <linearGradient id="ringDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b3ab94"/><stop offset=".5" stop-color="#5f5a4e"/>
+            <stop offset="1" stop-color="#a49b83"/>
+          </linearGradient>
+          <radialGradient id="pad" cx=".35" cy=".3" r=".85">
+            <stop offset="0" stop-color="#3a4042"/><stop offset=".6" stop-color="#1a1f21"/>
+            <stop offset="1" stop-color="#0b0e10"/>
+          </radialGradient>
+          <radialGradient id="mesh" cx=".36" cy=".3" r=".8">
+            <stop offset="0" stop-color="#4c5456"/><stop offset="1" stop-color="#151a1c"/>
+          </radialGradient>
+          <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#4b5254"/><stop offset=".4" stop-color="#a49b83"/>
+            <stop offset="1" stop-color="#2b3133"/>
+          </linearGradient>
+          <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="17"/>
+          </filter>
+          <filter id="blurS" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="3.5" cy="3.5" r="1.15" fill="#0a0e10" opacity=".55"/>
+          </pattern>
+          <clipPath id="cupL"><rect x="86" y="216" width="126" height="176" rx="58"/></clipPath>
+          <clipPath id="cupR"><rect x="348" y="216" width="126" height="176" rx="58"/></clipPath>
+        </defs>
+
+        <!-- 地面投影 -->
+        <ellipse cx="286" cy="418" rx="196" ry="26" fill="#0d1517" opacity=".2" filter="url(#blur)"/>
+        <ellipse cx="286" cy="410" rx="128" ry="13" fill="#0d1517" opacity=".16" filter="url(#blurS)"/>
+
+        <!-- 头梁 -->
+        <path d="M120 250 C120 66 440 66 440 250" fill="none" stroke="url(#hband)" stroke-width="30" stroke-linecap="round"/>
+        <path d="M134 244 C134 92 426 92 426 244" fill="none" stroke="url(#hbandIn)" stroke-width="11" stroke-linecap="round" opacity=".9"/>
+        <path d="M126 226 C132 104 306 80 380 106" fill="none" stroke="#c9d1d0" stroke-width="2.4" stroke-linecap="round" opacity=".3"/>
+        <path d="M120 250 C120 66 440 66 440 250" fill="none" stroke="#080b0d" stroke-width="30" stroke-linecap="round" opacity=".14" transform="translate(0,5)"/>
+
+        <!-- 伸缩臂 -->
+        <rect x="112" y="212" width="17" height="66" rx="8" fill="url(#arm)"/>
+        <rect x="431" y="212" width="17" height="66" rx="8" fill="url(#arm)"/>
+        <rect x="116" y="222" width="4" height="42" rx="2" fill="#e2e8e6" opacity=".3"/>
+        <rect x="435" y="222" width="4" height="42" rx="2" fill="#e2e8e6" opacity=".3"/>
+
+        <!-- 左耳罩 -->
+        <rect x="82" y="212" width="134" height="184" rx="62" fill="#0c1012" opacity=".5" transform="translate(3,6)"/>
+        <rect x="86" y="216" width="126" height="176" rx="58" fill="url(#cup)"/>
+        <rect x="86" y="216" width="126" height="176" rx="58" fill="none" stroke="url(#ring)" stroke-width="5"/>
+        <g clip-path="url(#cupL)">
+          <rect x="104" y="234" width="90" height="140" rx="44" fill="url(#pad)"/>
+          <rect x="112" y="242" width="74" height="124" rx="36" fill="url(#mesh)"/>
+          <rect x="112" y="242" width="74" height="124" rx="36" fill="url(#dots)"/>
+          <ellipse cx="132" cy="266" rx="26" ry="34" fill="#c9d1d0" opacity=".09"/>
+          <path d="M96 232 C104 224 118 220 132 220" fill="none" stroke="#e6ecea" stroke-width="3" stroke-linecap="round" opacity=".34"/>
+        </g>
+        <path d="M92 262 C92 236 108 222 128 220" fill="none" stroke="#f2f5f3" stroke-width="2" stroke-linecap="round" opacity=".2"/>
+
+        <!-- 右耳罩 -->
+        <rect x="344" y="212" width="134" height="184" rx="62" fill="#0c1012" opacity=".5" transform="translate(3,6)"/>
+        <rect x="348" y="216" width="126" height="176" rx="58" fill="url(#cup)"/>
+        <rect x="348" y="216" width="126" height="176" rx="58" fill="none" stroke="url(#ringDark)" stroke-width="5"/>
+        <g clip-path="url(#cupR)">
+          <rect x="366" y="234" width="90" height="140" rx="44" fill="url(#pad)"/>
+          <rect x="374" y="242" width="74" height="124" rx="36" fill="url(#mesh)"/>
+          <rect x="374" y="242" width="74" height="124" rx="36" fill="url(#dots)"/>
+          <ellipse cx="430" cy="330" rx="30" ry="40" fill="#000" opacity=".22"/>
+          <path d="M356 232 C364 224 378 220 392 220" fill="none" stroke="#e6ecea" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+        </g>
+        <path d="M462 268 C462 244 452 230 436 224" fill="none" stroke="#f2f5f3" stroke-width="2" stroke-linecap="round" opacity=".14"/>
+
+        <!-- 金属环高光点 -->
+        <circle cx="96" cy="298" r="2.4" fill="#f4f0e2" opacity=".55"/>
+        <circle cx="464" cy="298" r="2.4" fill="#f4f0e2" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="catalogue" aria-label="产品品类">
+  <div class="wrap">
+    <p class="cap">我们能做的</p>
+    <ul>
+      <li>耳机</li><li>小音箱</li><li>喇叭 / 麦克风</li><li>海绵耳套</li>
+      <li>运动摄录机</li><li>行车记录仪</li><li>负压呼吸机</li><li>血压计 / 心电</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <h2>扎根河源，深耕制造</h2>
+    <p class="facts-sentence"><em>2004</em> 年迁入河源，累计 <em>60+</em> 项授权专利、<em>8</em> 项软件著作权，研发与生产团队约 <em>200</em> 人。</p>
+    <div class="about-grid">
+      <div>
+        <h3>从一副海绵耳套做起，做到整机与软件</h3>
+        <p style="margin-top:22px">河源源丰电子有限公司成立于 2011 年，是一家港资制造企业。往前追溯，团队 2004 年就迁到河源，在这片地方做了二十多年的电子产品。</p>
+        <p>我们最早做的是喇叭、麦克风、海绵耳套这类零部件，后来一步步做到<strong>模具开发、注塑成型、整机组装、声学调校</strong>，再到现在把固件、App 和云端服务也纳入交付范围——客户给一个想法，我们交出一台可以上架的产品。</p>
+        <p>产品线从耳机、小音箱，延伸到运动摄录机、行车记录仪，再到负压呼吸机、血压计、心脏监测器这类二类医疗器械。跨度看着大，底下的能力是同一套：<strong>结构、电子、声学、软件</strong>都得自己拿得住，模具和塑胶件也自己开。</p>
+      </div>
+      <dl class="facts">
+        <div><dt>成立时间</dt><dd>2011 年（前身 2004 年迁入河源）</dd></div>
+        <div><dt>企业性质</dt><dd>港资制造企业</dd></div>
+        <div><dt>所在地</dt><dd>河源大道南 205 号 · 对外经济开发区 D 栋</dd></div>
+        <div><dt>主营方向</dt><dd>音频 · 影像 · 医疗器械 · 塑胶模具</dd></div>
+        <div><dt>医疗资质</dt><dd>一类 / 二类医疗器械</dd></div>
+        <div><dt>合作模式</dt><dd>ODM · OEM</dd></div>
+        <div><dt>员工规模</dt><dd>约 200 人</dd></div>
+        <div><dt>知识产权</dt><dd>专利 60+ / 商标 17 / 软著 8</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec lines" id="products">
+  <div class="wrap">
+    <h2>四条产品线，覆盖听、看、测、造</h2>
+    <p class="lede">每条产品线都有成熟的平台方案，可在既有平台上做定制，也可以从结构开始重做。全系支持 ODM 与 OEM。</p>
+
+    <div class="line-row">
+      <div class="line-art">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="便携音箱产品图">
+          <defs>
+            <linearGradient id="spBody" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1a2022"/><stop offset=".22" stop-color="#4a5254"/>
+              <stop offset=".55" stop-color="#2a3133"/><stop offset="1" stop-color="#101517"/>
+            </linearGradient>
+            <linearGradient id="spTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b6365"/><stop offset="1" stop-color="#202729"/>
+            </linearGradient>
+            <radialGradient id="spGrill" cx=".35" cy=".3" r=".85">
+              <stop offset="0" stop-color="#4d5557"/><stop offset="1" stop-color="#121719"/>
+            </radialGradient>
+            <pattern id="spDots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.05" fill="#080c0e" opacity=".7"/>
+            </pattern>
+            <filter id="spBlur"><feGaussianBlur stdDeviation="9"/></filter>
+            <clipPath id="spClip"><rect x="78" y="52" width="164" height="140" rx="16"/></clipPath>
+          </defs>
+          <ellipse cx="160" cy="202" rx="96" ry="14" fill="#0d1517" opacity=".19" filter="url(#spBlur)"/>
+          <rect x="78" y="52" width="164" height="140" rx="16" fill="url(#spBody)"/>
+          <rect x="78" y="52" width="164" height="140" rx="16" fill="none" stroke="#8d8570" stroke-width="2.4" opacity=".8"/>
+          <g clip-path="url(#spClip)">
+            <rect x="92" y="66" width="136" height="112" rx="10" fill="url(#spGrill)"/>
+            <rect x="92" y="66" width="136" height="112" rx="10" fill="url(#spDots)"/>
+            <ellipse cx="126" cy="96" rx="34" ry="40" fill="#cfd6d4" opacity=".07"/>
+          </g>
+          <rect x="78" y="44" width="164" height="18" rx="9" fill="url(#spTop)"/>
+          <ellipse cx="160" cy="44" rx="82" ry="9" fill="#5c6466" opacity=".55"/>
+          <circle cx="128" cy="53" r="3.2" fill="#d8cfb6" opacity=".85"/>
+          <circle cx="146" cy="53" r="3.2" fill="#9aa2a1" opacity=".7"/>
+          <circle cx="192" cy="53" r="3.2" fill="#9aa2a1" opacity=".7"/>
+          <path d="M84 74 C84 62 90 56 100 55" fill="none" stroke="#e8eeec" stroke-width="2" opacity=".22" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="line-text">
+        <h3 class="lname">音频产品</h3>
+        <p class="lsub">耳机 · 小音箱 · 声学器件</p>
+        <p>主力产品线。从喇叭单元、麦克风、海绵耳套这些零件，到耳机、小音箱、MP3 播放器的整机，都在内部完成。</p>
+        <ul>
+          <li>耳机、小音箱、MP3 播放器</li>
+          <li>喇叭单元与麦克风自制</li>
+          <li>海绵耳套、耳机配件配套</li>
+          <li>CE / TELEC / SGS 认证</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="line-row flip">
+      <div class="line-text">
+        <h3 class="lname">数码影像</h3>
+        <p class="lsub">运动摄录机 · 行车记录仪 · 数码录像机</p>
+        <p>面向户外与车载场景。结构件自主开模，整机做过宽温、抗振与长时间循环录影的验证。</p>
+        <ul>
+          <li>运动摄录机、行车记录仪</li>
+          <li>数码录像机整机方案</li>
+          <li>循环录影与停车监控固件</li>
+          <li>车载宽温、抗振结构设计</li>
+        </ul>
+      </div>
+      <div class="line-art">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="运动摄录机产品图">
+          <defs>
+            <linearGradient id="camBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#525a5c"/><stop offset=".45" stop-color="#262d2f"/>
+              <stop offset="1" stop-color="#0f1416"/>
+            </linearGradient>
+            <radialGradient id="lens" cx=".36" cy=".3" r=".78">
+              <stop offset="0" stop-color="#4a6b74"/><stop offset=".38" stop-color="#1b2c33"/>
+              <stop offset=".72" stop-color="#070d10"/><stop offset="1" stop-color="#20292c"/>
+            </radialGradient>
+            <linearGradient id="lensRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d6cbb0"/><stop offset=".5" stop-color="#6e6858"/>
+              <stop offset="1" stop-color="#b3a98e"/>
+            </linearGradient>
+            <filter id="camBlur"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <ellipse cx="162" cy="196" rx="94" ry="13" fill="#0d1517" opacity=".18" filter="url(#camBlur)"/>
+          <rect x="62" y="66" width="196" height="122" rx="20" fill="url(#camBody)"/>
+          <rect x="62" y="66" width="196" height="122" rx="20" fill="none" stroke="#8a8270" stroke-width="2" opacity=".55"/>
+          <rect x="68" y="72" width="112" height="110" rx="15" fill="#151b1d" opacity=".5"/>
+          <circle cx="182" cy="127" r="51" fill="#0a0f11" opacity=".8"/>
+          <circle cx="182" cy="127" r="47" fill="none" stroke="url(#lensRing)" stroke-width="5"/>
+          <circle cx="182" cy="127" r="39" fill="url(#lens)"/>
+          <circle cx="182" cy="127" r="26" fill="#05090b" opacity=".8"/>
+          <circle cx="182" cy="127" r="14" fill="#0c1a20"/>
+          <ellipse cx="170" cy="112" rx="12" ry="8" fill="#8fc4d0" opacity=".3" transform="rotate(-32 170 112)"/>
+          <path d="M160 100 C168 92 182 89 194 92" fill="none" stroke="#bfe0e8" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+          <rect x="80" y="82" width="26" height="7" rx="3.5" fill="#d8cfb6" opacity=".55"/>
+          <circle cx="88" cy="164" r="6" fill="#1d2426" stroke="#6a716f" stroke-width="1.5"/>
+          <rect x="226" y="80" width="20" height="12" rx="3" fill="#101618" stroke="#5b6362" stroke-width="1.2"/>
+          <path d="M68 96 C68 80 76 72 88 70" fill="none" stroke="#e8eeec" stroke-width="2" opacity=".2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="line-row">
+      <div class="line-art">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="血压计产品图">
+          <defs>
+            <linearGradient id="bpBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6f7f5"/><stop offset=".55" stop-color="#e2e6e3"/>
+              <stop offset="1" stop-color="#c3cbc8"/>
+            </linearGradient>
+            <linearGradient id="bpScreen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d3e4e2"/><stop offset="1" stop-color="#aec9c6"/>
+            </linearGradient>
+            <linearGradient id="cuff" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8e9a99"/><stop offset=".5" stop-color="#cbd3d1"/>
+              <stop offset="1" stop-color="#788583"/>
+            </linearGradient>
+            <filter id="bpBlur"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <ellipse cx="160" cy="202" rx="104" ry="13" fill="#0d1517" opacity=".15" filter="url(#bpBlur)"/>
+          <path d="M228 148 C262 140 276 156 270 178 C264 198 236 200 214 190" fill="none" stroke="#8b9694" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <path d="M196 152 C186 146 176 148 170 158 C164 170 172 184 188 186 L238 186 C252 186 258 174 252 162 C246 150 232 148 220 152 Z" fill="url(#cuff)"/>
+          <path d="M196 152 C186 146 176 148 170 158" fill="none" stroke="#e9eeec" stroke-width="2" opacity=".5"/>
+          <rect x="62" y="66" width="152" height="122" rx="16" fill="url(#bpBody)"/>
+          <rect x="62" y="66" width="152" height="122" rx="16" fill="none" stroke="#aeb8b5" stroke-width="1.6"/>
+          <rect x="76" y="80" width="124" height="66" rx="8" fill="url(#bpScreen)"/>
+          <rect x="76" y="80" width="124" height="66" rx="8" fill="none" stroke="#8fa5a3" stroke-width="1.2"/>
+          <text x="88" y="112" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#25383a" letter-spacing="1">120</text>
+          <text x="88" y="132" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#4d6667">mmHg</text>
+          <path d="M130 128 h12 l5 -14 l7 24 l6 -12 h14" fill="none" stroke="#3d6a70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="92" cy="164" r="9" fill="#3f6e74"/>
+          <circle cx="122" cy="164" r="9" fill="#d6dddb" stroke="#9aa5a2" stroke-width="1.2"/>
+          <circle cx="152" cy="164" r="9" fill="#d6dddb" stroke="#9aa5a2" stroke-width="1.2"/>
+          <path d="M68 92 C68 76 76 70 88 68" fill="none" stroke="#fff" stroke-width="2.4" opacity=".65" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="line-text">
+        <h3 class="lname">医疗健康</h3>
+        <p class="lsub">呼吸支持 · 监测 · 防护</p>
+        <p>一类、二类医疗器械都在经营范围内。把消费电子的成本控制能力，带到医疗级产品上。</p>
+        <ul>
+          <li>负压呼吸机、血压计、心脏监测器</li>
+          <li>红外测温仪、医用消毒箱</li>
+          <li>口罩、护目镜、防护面罩</li>
+          <li>理疗康复与环保检测设备</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="line-row flip">
+      <div class="line-text">
+        <h3 class="lname">塑胶与模具</h3>
+        <p class="lsub">开模 · 注塑 · 五金件</p>
+        <p>自有模具与注塑能力，是前面三条产品线能控制成本和交期的底子。</p>
+        <ul>
+          <li>塑胶模具自主开发</li>
+          <li>注塑成型与表面处理</li>
+          <li>五金电子制品</li>
+          <li>塑胶餐具、饰品盒、相册</li>
+        </ul>
+      </div>
+      <div class="line-art">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="塑胶模具产品图">
+          <defs>
+            <linearGradient id="mdTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c3ccca"/><stop offset=".5" stop-color="#8e9997"/>
+              <stop offset="1" stop-color="#6b7674"/>
+            </linearGradient>
+            <linearGradient id="mdFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#697472"/><stop offset="1" stop-color="#394241"/>
+            </linearGradient>
+            <linearGradient id="mdSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#485250"/><stop offset="1" stop-color="#2a3231"/>
+            </linearGradient>
+            <radialGradient id="cavity" cx=".4" cy=".3" r=".8">
+              <stop offset="0" stop-color="#2b3433"/><stop offset="1" stop-color="#0d1314"/>
+            </radialGradient>
+            <filter id="mdBlur"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <ellipse cx="160" cy="200" rx="108" ry="13" fill="#0d1517" opacity=".17" filter="url(#mdBlur)"/>
+          <!-- 下模 -->
+          <path d="M56 148 L160 178 L264 148 L264 176 L160 206 L56 176 Z" fill="url(#mdSide)"/>
+          <path d="M56 148 L160 178 L160 206 L56 176 Z" fill="url(#mdFront)"/>
+          <path d="M160 178 L264 148 L264 176 L160 206 Z" fill="#333c3b"/>
+          <!-- 上模 -->
+          <path d="M56 92 L160 62 L264 92 L160 122 Z" fill="url(#mdTop)"/>
+          <path d="M56 92 L160 122 L160 148 L56 118 Z" fill="#4c5654"/>
+          <path d="M160 122 L264 92 L264 118 L160 148 Z" fill="#3a4342"/>
+          <!-- 型腔 -->
+          <ellipse cx="160" cy="92" rx="52" ry="20" fill="url(#cavity)"/>
+          <ellipse cx="160" cy="90" rx="40" ry="14" fill="#101718"/>
+          <ellipse cx="160" cy="89" rx="40" ry="14" fill="none" stroke="#8d8570" stroke-width="1.6" opacity=".55"/>
+          <!-- 导柱 -->
+          <rect x="76" y="112" width="7" height="34" rx="3" fill="#cfc6ab" opacity=".8"/>
+          <rect x="238" y="112" width="7" height="34" rx="3" fill="#cfc6ab" opacity=".8"/>
+          <rect x="106" y="128" width="7" height="30" rx="3" fill="#aab2b0" opacity=".65"/>
+          <rect x="208" y="128" width="7" height="30" rx="3" fill="#aab2b0" opacity=".65"/>
+          <path d="M56 92 L160 62 L264 92" fill="none" stroke="#eef2f0" stroke-width="1.8" opacity=".45"/>
+          <circle cx="160" cy="62" r="2.6" fill="#f2efe2" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec scenes" id="scenes">
+  <div class="wrap">
+    <h2>产品最终落到这些场景里</h2>
+    <p class="lede">从车里、身上、家里，到医院和公共场所——同一套结构、电子与声学能力，做成不同形态的产品。</p>
+    <div class="scene-row">
+      <div class="scene-item"><h3>通勤车载</h3><p>行车记录仪、循环录影、停车监控</p></div>
+      <div class="scene-item"><h3>运动户外</h3><p>运动摄录机、防水结构、稳固佩戴</p></div>
+      <div class="scene-item"><h3>居家娱乐</h3><p>小音箱、耳机、MP3 播放器</p></div>
+      <div class="scene-item"><h3>医疗护理</h3><p>血压计、心脏监测器、负压呼吸机</p></div>
+      <div class="scene-item"><h3>公共卫生</h3><p>红外测温仪、口罩、护目镜、消毒箱</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <h2>六道工序，都在自己厂里</h2>
+    <p class="lede">从开模到出货不外发。中间任何一道出问题，都能当场停下来查，不用等供应商回话。</p>
+    <div class="flow">
+      <div class="step"><p class="n">01</p><h3>模具开发</h3><p>塑胶模、硅胶模自主开模，支持曲面造型。</p></div>
+      <div class="step"><p class="n">02</p><h3>注塑成型</h3><p>双色注塑、包胶、超声焊接，结构件一次成型。</p></div>
+      <div class="step"><p class="n">03</p><h3>贴片组装</h3><p>主板贴装与功能测试，电池与声学单元上料防错。</p></div>
+      <div class="step"><p class="n">04</p><h3>整机装配</h3><p>结构件、单元、电池装配，逐台绑定序列号。</p></div>
+      <div class="step"><p class="n">05</p><h3>声学与可靠性</h3><p>频响测试、跌落、盐雾、高低温与老化验证。</p></div>
+      <div class="step"><p class="n">06</p><h3>认证与出货</h3><p>CE / TELEC / SGS 送检，随货提供质检报告。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec quality" id="quality">
+  <div class="wrap">
+    <h2>资质不是摆设，是接单的门槛</h2>
+    <p class="lede">国家高新技术企业、广东省专精特新中小企业——这两项认定要看研发投入、专利数量和技术转化，不是交钱就能拿。截至 2026 年，公司累计授权专利 60 余项、软件著作权 8 项，方向集中在声学结构、影像模组与医疗监测。</p>
+    <div class="certs">
+      <div class="cert"><h3>国家高新技术企业</h3><p>2025 年认定，有效期至 2028 年</p></div>
+      <div class="cert"><h3>广东省专精特新</h3><p>省级中小企业认定</p></div>
+      <div class="cert"><h3>科技型中小企业</h3><p>国家级入库</p></div>
+      <div class="cert"><h3>创新型中小企业</h3><p>省级认定</p></div>
+      <div class="cert"><h3>CE</h3><p>欧盟市场准入</p></div>
+      <div class="cert"><h3>TELEC</h3><p>日本无线电设备认证</p></div>
+      <div class="cert"><h3>SGS</h3><p>第三方检测报告</p></div>
+      <div class="cert"><h3>一 / 二类医疗器械</h3><p>生产与销售资质</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>有产品想做？先聊聊想法</h2>
+      <p class="lede">从概念到量产，我们可以从结构、电子或声学任一层介入。两个工作日内回复。</p>
+      <dl class="cinfo">
+        <div><dt>公司地址</dt><dd>广东省河源市河源大道南 205 号<br>河源市对外经济开发区 D 栋</dd></div>
+        <div><dt>官方网站</dt><dd>www.idalbum.com.cn</dd></div>
+        <div><dt>合作模式</dt><dd>ODM · OEM · JDM</dd></div>
+        <div><dt>工作时间</dt><dd>周一至周五 08:00 – 17:30</dd></div>
+      </dl>
+    </div>
+    <form onsubmit="return sent(this)">
+      <div class="field"><label for="f1">称呼</label><input id="f1" name="name" type="text" autocomplete="name" placeholder="怎么称呼您…" required></div>
+      <div class="field"><label for="f2">联系方式</label><input id="f2" name="contact" type="text" autocomplete="email" inputmode="email" spellcheck="false" placeholder="电话或邮箱…" required></div>
+      <div class="field"><label for="f3">需求描述</label><textarea id="f3" name="brief" autocomplete="off" placeholder="想做什么产品，大概的数量和时间…" required></textarea></div>
+      <button class="submit" type="submit">提交需求</button>
+      <p id="sent" role="status" aria-live="polite" style="display:none;font-size:13.5px;color:rgba(238,241,239,.7)">已记录。这是演示页面，表单未连接后台，不会实际发送。</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 河源源丰电子有限公司 · Heyuan Yuanfeng Electronic Co., Ltd.</span>
+    <span class="fl"><a href="#about">关于</a><a href="#products">产品</a><a href="#process">制造</a><a href="#quality">资质</a><a href="#contact">联系</a></span>
+  </div>
+</footer>
+</main>
+
+<script>
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('stuck', window.scrollY > 12); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  function sent(f){
+    var p = document.getElementById('sent');
+    p.style.display = 'block';
+    f.querySelector('.submit').textContent = '已记录';
+    return false;
+  }
+</script>
+</body>
+</html>
